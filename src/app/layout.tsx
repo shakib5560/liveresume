@@ -1,52 +1,61 @@
 import type { Metadata } from "next";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import TransitionProvider from "@/components/TransitionProvider";
+import { SITE_CONFIG } from "@/data/site";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-plus-jakarta",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
-  description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions (FastAPI, Django, PostgreSQL, Redis, NestJS).",
-  keywords: [
-    "Shamiul Shakib",
-    "Software Engineer",
-    "Python Backend Engineer",
-    "Python Developer",
-    "AI Systems",
-    "FastAPI",
-    "Django",
-    "Django REST Framework",
-    "NestAPI",
-    "NestJS",
-    "React.js",
-    "Next.js",
-    "TypeScript",
-    "PostgreSQL",
-    "Prisma ORM",
-    "Redis",
-    "TimescaleDB",
-    "Docker",
-    "AWS",
-    "GitRabbit",
-    "AutoTaskX",
-    "Rinors",
-    "Idea2System",
-    "ToyGalaxy"
-  ],
-  authors: [{ name: "Shamiul Shakib" }],
+  metadataBase: new URL(SITE_CONFIG.url),
+  title: `${SITE_CONFIG.name} — Software Engineer | Python Backend & AI Systems`,
+  description: SITE_CONFIG.summary,
+  keywords: SITE_CONFIG.keywords,
+  authors: [{ name: SITE_CONFIG.name }],
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
-    description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions.",
+    title: `${SITE_CONFIG.name} — Software Engineer | Python Backend & AI Systems`,
+    description: SITE_CONFIG.heroSubheadline,
     type: "website",
-    siteName: "Shamiul Shakib Portfolio",
+    url: SITE_CONFIG.url,
+    siteName: `${SITE_CONFIG.name} Portfolio`,
   },
   twitter: {
-    card: "summary",
-    title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
-    description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions.",
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — Software Engineer | Python Backend & AI Systems`,
+    description: SITE_CONFIG.heroSubheadline,
   },
 };
+
+const THEME_INIT_SCRIPT = `
+(function() {
+  try {
+    if (localStorage.getItem('theme') === 'light') {
+      document.documentElement.classList.add('light');
+    } else {
+      document.documentElement.classList.remove('light');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -54,11 +63,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="overflow-x-hidden max-w-full">
-      <body className="antialiased overflow-x-hidden max-w-full">
-        <TransitionProvider>
-          {children}
-        </TransitionProvider>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
+        <TransitionProvider>{children}</TransitionProvider>
       </body>
     </html>
   );

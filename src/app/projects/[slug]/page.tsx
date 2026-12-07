@@ -3,9 +3,17 @@ import { PROJECTS_DATA } from "@/data/projects";
 import ProjectDetailsView from "./ProjectDetailsView";
 import type { Metadata } from "next";
 
+const CUSTOM_ROUTES = new Set([
+  "autotaskx",
+  "gitrabbit",
+  "nestapi",
+  "off-white",
+  "ainos",
+]);
+
 export function generateStaticParams() {
   return Object.keys(PROJECTS_DATA)
-    .filter((slug) => slug !== "autotaskx" && slug !== "gitrabbit" && slug !== "off-white" && slug !== "ainos")
+    .filter((slug) => !CUSTOM_ROUTES.has(slug))
     .map((slug) => ({ slug }));
 }
 
@@ -23,17 +31,17 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.name} — Shamiul Shakib`,
-    description: `${project.desc}. ${project.tech}`,
+    title: `${project.name} — ${project.title} | Shamiul Shakib`,
+    description: `${project.shortDesc}`,
     openGraph: {
       title: `${project.name} — Shamiul Shakib`,
-      description: project.desc,
+      description: project.outcomeHeadline,
       type: "article",
     },
     twitter: {
       card: "summary",
       title: `${project.name} — Shamiul Shakib`,
-      description: project.desc,
+      description: project.outcomeHeadline,
     },
   };
 }

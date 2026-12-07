@@ -1,13 +1,23 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, Suspense, useSyncExternalStore } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  Suspense,
+  useSyncExternalStore,
+} from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { MotionConfig } from "framer-motion";
+import CommandPalette from "@/components/CommandPalette";
 
 interface TransitionContextType {
   navigateTo: (href: string) => void;
   isTransitioning: boolean;
   theme: "dark" | "light";
   toggleTheme: () => void;
+  openCommandPalette: () => void;
 }
 
 const TransitionContext = createContext<TransitionContextType>({
@@ -15,6 +25,7 @@ const TransitionContext = createContext<TransitionContextType>({
   isTransitioning: false,
   theme: "dark",
   toggleTheme: () => {},
+  openCommandPalette: () => {},
 });
 
 export const useTransitionNavigation = () => useContext(TransitionContext);
@@ -60,7 +71,7 @@ function LoadingBar({ isRouting }: { isRouting: boolean }) {
           }
           return prev + Math.random() * 10;
         });
-      }, 500);
+      }, 450);
 
       return () => {
         clearTimeout(startTimeout);
@@ -88,44 +99,25 @@ function LoadingBar({ isRouting }: { isRouting: boolean }) {
 
   return (
     <div
+      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
       style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        right: 0,
-        height: "2px",
-        zIndex: 9999,
-        pointerEvents: "none",
-        overflow: "hidden",
-        maxWidth: "100%",
         opacity: visible ? 1 : 0,
-        transformOrigin: "left",
         transform: `scaleX(${progress / 100})`,
-        backgroundColor: "var(--accent)",
         transition: isReducedMotion
           ? "none"
-          : `transform ${isRouting ? "0.5s ease" : "0.3s ease-out"}, opacity 0.3s ease ${
-              isRouting ? "0s" : "0.3s"
+          : `transform ${isRouting ? "0.45s ease" : "0.25s ease-out"}, opacity 0.25s ease ${
+              isRouting ? "0s" : "0.25s"
             }`,
       }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          right: 0,
-          top: 0,
-          bottom: 0,
-          width: "100px",
-          boxShadow: "0 0 10px var(--accent), 0 0 5px var(--accent)",
-          transform: "rotate(3deg) translate(0px, -4px)",
-          opacity: 1,
-        }}
-      />
-    </div>
+    />
   );
 }
 
-function NavigationEvents({ setIsRouting }: { setIsRouting: (val: boolean) => void }) {
+function NavigationEvents({
+  setIsRouting,
+}: {
+  setIsRouting: (val: boolean) => void;
+}) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
@@ -168,10 +160,19 @@ function emitThemeChange() {
   }
 }
 
-export default function TransitionProvider({ children }: { children: React.ReactNode }) {
+export default function TransitionProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const router = useRouter();
-  const theme = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getThemeServerSnapshot);
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getThemeServerSnapshot
+  );
   const [isRouting, setIsRouting] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   useEffect(() => {
     if (theme === "light") {
@@ -180,6 +181,17 @@ export default function TransitionProvider({ children }: { children: React.React
       document.documentElement.classList.remove("light");
     }
   }, [theme]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -190,7 +202,10 @@ export default function TransitionProvider({ children }: { children: React.React
   const navigateTo = (href: string) => {
     if (typeof window !== "undefined") {
       const url = new URL(href, window.location.href);
-      if (url.pathname !== window.location.pathname || url.search !== window.location.search) {
+      if (
+        url.pathname !== window.location.pathname ||
+        url.search !== window.location.search
+      ) {
         setIsRouting(true);
       }
     }
@@ -198,12 +213,26 @@ export default function TransitionProvider({ children }: { children: React.React
   };
 
   return (
-    <TransitionContext.Provider value={{ navigateTo, isTransitioning: isRouting, theme, toggleTheme }}>
-      <Suspense fallback={null}>
-        <NavigationEvents setIsRouting={setIsRouting} />
-      </Suspense>
-      <LoadingBar isRouting={isRouting} />
-      {children}
-    </TransitionContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <TransitionContext.Provider
+        value={{
+          navigateTo,
+          isTransitioning: isRouting,
+          theme,
+          toggleTheme,
+          openCommandPalette: () => setCommandOpen(true),
+        }}
+      >
+        <Suspense fallback={null}>
+          <NavigationEvents setIsRouting={setIsRouting} />
+        </Suspense>
+        <LoadingBar isRouting={isRouting} />
+        {children}
+        <CommandPalette
+          isOpen={commandOpen}
+          onClose={() => setCommandOpen(false)}
+        />
+      </TransitionContext.Provider>
+    </MotionConfig>
   );
 }
