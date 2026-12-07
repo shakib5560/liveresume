@@ -36,8 +36,8 @@ export function AutoTaskXSchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           serving-topology.arch
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-medium text-emerald">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
+        <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-medium text-emerald">
+          <span className="h-1.5 w-1.5 rounded-xs bg-emerald" />
           PROD · SUB-25MS
         </span>
       </div>
@@ -99,7 +99,7 @@ export function GitRabbitSchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           multi-agent-pipeline.graph
         </span>
-        <span className="rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">
+        <span className="rounded-sm border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">
           2,000+ USERS TESTED
         </span>
       </div>
@@ -166,7 +166,7 @@ export function NestAPISchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           $ pip install nestapi-framework
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald">
+        <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald">
           <CheckCircle2 size={11} />
           114/114 TESTS
         </span>

@@ -84,7 +84,7 @@ export default function NestAPIPage() {
               <span className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
                 Request Execution Pipeline
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald">
+              <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald">
                 <CheckCircle2 size={12} />
                 114/114 Tests · 39 Strictly Typed Files
               </span>

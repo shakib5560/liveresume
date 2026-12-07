@@ -20,6 +20,17 @@
   --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Micro architectural border radii (0.1rem – 0.2rem) */
+  --radius-xs: 0.0625rem;
+  --radius-sm: 0.1rem;
+  --radius-md: 0.1rem;
+  --radius-lg: 0.1rem;
+  --radius-xl: 0.125rem;
+  --radius-2xl: 0.2rem;
+  --radius-3xl: 0.2rem;
+  --radius-4xl: 0.2rem;
+  --radius: 0.1rem;
 }
 
 :root {
@@ -126,7 +137,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--border-hover);
-  border-radius: 9999px;
+  border-radius: 0.1rem;
 }
 
 @media print {

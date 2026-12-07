@@ -76,7 +76,7 @@ export default function PrivateRepoModal({
             {/* Header */}
             <div className="flex items-center justify-between border-b border-line bg-surface-elevated px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span className="inline-flex items-center gap-1.5 rounded-sm border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
                   <Lock size={11} />
                   Private Repository
                 </span>

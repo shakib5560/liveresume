@@ -206,7 +206,7 @@ export default function ProjectsSection() {
                       size="md"
                     />
                     <span
-                      className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
+                      className={`shrink-0 rounded-sm border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
                         proj.isContribution
                           ? "border-accent/35 bg-accent-soft text-accent"
                           : "border-line bg-canvas text-ink-secondary"

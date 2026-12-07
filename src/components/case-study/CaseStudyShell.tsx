@@ -127,7 +127,7 @@ export default function CaseStudyShell({
           <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full border border-accent/40 bg-accent-soft px-3 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span className="rounded-sm border border-accent/40 bg-accent-soft px-3 py-0.5 font-mono text-[11px] font-medium text-accent">
                   {project.badge || project.category}
                 </span>
                 <span className="font-mono text-xs text-ink-muted">

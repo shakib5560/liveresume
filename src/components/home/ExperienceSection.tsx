@@ -41,7 +41,7 @@ export default function ExperienceSection() {
                 {/* Timeline Dot */}
                 <span
                   aria-hidden="true"
-                  className={`absolute -left-[31px] top-8 flex h-3.5 w-3.5 items-center justify-center rounded-full border sm:-left-[39px] ${
+                  className={`absolute -left-[31px] top-8 flex h-3.5 w-3.5 items-center justify-center rounded-sm border sm:-left-[39px] ${
                     exp.isCurrent
                       ? "border-accent bg-accent"
                       : "border-line-hover bg-canvas"
@@ -56,7 +56,7 @@ export default function ExperienceSection() {
                         {exp.company}
                       </h3>
                       <span
-                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
+                        className={`rounded-sm border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
                           exp.isCurrent
                             ? "border-emerald/40 bg-emerald-soft text-emerald"
                             : "border-line bg-canvas text-ink-muted"
@@ -99,7 +99,7 @@ export default function ExperienceSection() {
                     <li key={ri} className="flex items-start gap-2.5">
                       <span
                         aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-xs bg-accent"
                       />
                       <span>{r}</span>
                     </li>
