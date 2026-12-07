@@ -58,7 +58,7 @@ export const SITE_CONFIG = {
   hackerrank: "https://www.hackerrank.com/profile/dev_shakib6",
   hackerrankHandle: "@dev_shakib6",
   resumeUrl:
-    "https://drive.google.com/file/d/16uvE0JiEmd3ny6EYZoAuI6WApZmiyhVm/view?usp=sharing",
+    "https://drive.google.com/file/d/16rhrTsx7aD3B_GllBm7evYdN1gjmeQP2/view?usp=sharing",
   localResumePath: "/Resume.pdf",
   referencesNote:
     "Professional references from leadership at RajTech BD Ltd and Syssolution available upon request.",
