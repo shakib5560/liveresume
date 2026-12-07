@@ -31,6 +31,46 @@ export interface ProjectDetails {
 }
 
 export const PROJECTS_DATA: Record<string, ProjectDetails> = {
+  nestapi: {
+    slug: "nestapi",
+    name: "NESTAPI",
+    desc: "OPEN-SOURCE PYTHON FRAMEWORK ON FASTAPI (PYPI)",
+    role: "Creator & Lead Maintainer",
+    badge: "OPEN SOURCE / PYPI",
+    isContribution: false,
+    tech: "Python / FastAPI / Pydantic / Prisma ORM / Typer",
+    meta: "114/114 Passing Tests · Strict Typing Across 39 Files · PyPI",
+    icon: "🪺",
+    longDescription: "Designed and published NestAPI, an open-source Python framework built on FastAPI, combining Django-inspired modular architecture with NestJS-style dependency injection, Guards, Interceptors, and lifecycle management; published as nestapi-framework on PyPI. Engineered a production-oriented framework core featuring Singleton/Request/Transient DI, Prisma ORM integration, transactional management, strict DTO validation, and a resource-scaffolding CLI; achieved 114/114 passing tests and verified strict typing across 39 files.",
+    github: "https://github.com/nestapi-org",
+    live: "https://nestapi-org.github.io/",
+    liveLabel: "DOCS_AND_PYPI",
+    client: {
+      name: "NestAPI Open Source (nestapi-framework)",
+      industry: "Python Backend Frameworks & Developer Tooling",
+      duration: "Open-Source Release",
+      deliverables: [
+        "Open-source Python framework built on FastAPI (published as nestapi-framework on PyPI)",
+        "Singleton, Request, and Transient Dependency Injection (DI) container",
+        "NestJS-style Guards, Interceptors, and lifecycle management",
+        "Prisma ORM integration with transactional management & strict DTO validation",
+        "Typer-powered resource-scaffolding CLI",
+        "114/114 passing tests with strict static typing verified across 39 files"
+      ]
+    },
+    problems: [
+      {
+        title: "Bridging FastAPI Speed with Enterprise Modular Architecture",
+        description: "FastAPI offers high async performance, but large teams often struggle to enforce consistent modular structure, dependency injection scopes, and cross-cutting request pipelines without boilerplate.",
+        solution: "Engineered a NestJS-inspired module system with Singleton/Request/Transient DI containers, declarative Guards, Interceptors, and lifecycle hooks on top of FastAPI and Pydantic."
+      },
+      {
+        title: "Type-Safe Persistence & Developer Ergonomics",
+        description: "Integrating async ORM transactions, strict DTO validation, and rapid resource scaffolding while maintaining full static type safety across the framework.",
+        solution: "Integrated Prisma ORM with transactional management, Pydantic DTO validation, and a Typer CLI for scaffolding modules, verified by 114/114 passing tests and strict typing across 39 files."
+      }
+    ]
+  },
   gitrabbit: {
     slug: "gitrabbit",
     name: "GITRABBIT",

@@ -3,21 +3,26 @@ import "./globals.css";
 import TransitionProvider from "@/components/TransitionProvider";
 
 export const metadata: Metadata = {
-  title: "Shamiul Shakib — Full-Stack Software Engineer (NestJS • React/Next.js • Python/Django)",
-  description: "Full-Stack Software Engineer with 2+ years of hands-on experience building production-ready web applications, enterprise SaaS/ERP modules, e-commerce platforms, and AI-powered backend services.",
+  title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
+  description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions (FastAPI, Django, PostgreSQL, Redis, NestJS).",
   keywords: [
     "Shamiul Shakib",
-    "Full-Stack Software Engineer",
+    "Software Engineer",
+    "Python Backend Engineer",
+    "Python Developer",
+    "AI Systems",
+    "FastAPI",
+    "Django",
+    "Django REST Framework",
+    "NestAPI",
     "NestJS",
     "React.js",
     "Next.js",
-    "Python",
-    "Django",
-    "FastAPI",
     "TypeScript",
     "PostgreSQL",
     "Prisma ORM",
     "Redis",
+    "TimescaleDB",
     "Docker",
     "AWS",
     "GitRabbit",
@@ -31,15 +36,15 @@ export const metadata: Metadata = {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: "Shamiul Shakib — Full-Stack Software Engineer (NestJS • React/Next.js • Python/Django)",
-    description: "Full-Stack Software Engineer with 2+ years of hands-on experience building production-ready web applications, enterprise SaaS/ERP modules, e-commerce platforms, and AI-powered backend services.",
+    title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
+    description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions.",
     type: "website",
     siteName: "Shamiul Shakib Portfolio",
   },
   twitter: {
     card: "summary",
-    title: "Shamiul Shakib — Full-Stack Software Engineer (NestJS • React/Next.js • Python/Django)",
-    description: "Full-Stack Software Engineer with 2+ years of hands-on experience building production-ready web applications, enterprise SaaS/ERP modules, e-commerce platforms, and AI-powered backend services.",
+    title: "Shamiul Shakib — Software Engineer | Python Developer & AI Systems",
+    description: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions.",
   },
 };
 

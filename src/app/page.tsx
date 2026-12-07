@@ -38,39 +38,40 @@ interface ExperienceEntry {
 
 const EXPERIENCE_DATA: ExperienceEntry[] = [
   {
-    role: "Software Engineer (L1 → Promoted to L2)",
+    role: "Software Engineer L1 → L2 (Promoted)",
     company: "RAJTECH BD",
     period: "January 2026 – Present",
     location: "Dhaka, Bangladesh",
     type: "Full-Time",
-    tech: ["NestJS", "React.js", "TypeScript", "PostgreSQL", "Prisma ORM", "Redis", "FastAPI", "JWT", "RBAC", "Docker"],
+    tech: ["Python", "FastAPI", "PostgreSQL", "NestJS", "JWT", "RBAC", "Redis"],
     responsibilities: [
-      "Full-Stack & Core Feature Engineering (L2, June 2026 – Present): Engineered end-to-end full-stack features, role-based dashboards, and third-party API integrations (webhooks & background queues) using NestJS, React.js, PostgreSQL (Prisma), and Redis.",
-      "Technical Execution & Code Reviews: Translated client requirements into technical specifications and modular database schemas, conducted PR code reviews, and coordinated sprint workflows for on-time delivery.",
-      "Backend Microservices (L1, January 2026 – June 2026): Architected 20+ backend modules and NestJS/FastAPI services with JWT and RBAC, reliably handling 200K+ daily requests across 8+ production services.",
-      "Performance Optimization: Slashed p95 API latency by 79% (from 850ms to 180ms) via N+1 query elimination, composite PostgreSQL indexing, and Redis caching layers.",
+      "Promoted from Software Engineer L1 to L2 in recognition of technical contributions, ownership, and engineering leadership.",
+      "Translate client requirements into scoped project roadmaps, delegate engineering tasks, and coordinate development workflows for timely delivery.",
+      "Architected and developed 20+ backend modules using Python, FastAPI, and PostgreSQL, alongside NestJS services, with scalable APIs, database integrations, and secure JWT/RBAC authentication.",
+      "Optimized 8+ services handling 200K+ daily requests, reducing p95 API latency by 79% (850ms to 180ms) through N+1 query elimination, composite indexing, and Redis caching.",
+      "Partner with international clients, mentor L1 and intern developers on backend architecture, and lead core technical and security implementations.",
     ],
     impact: [
       { metric: "79%", label: "p95 API Latency Cut (850→180ms)" },
       { metric: "200K+", label: "Daily Requests Handled" },
-      { metric: "20+", label: "Production Modules Architected" },
-      { metric: "8+", label: "Production Services" },
+      { metric: "20+", label: "Backend Modules Developed" },
+      { metric: "8+", label: "Services Optimized" },
     ],
     challenges: [
       {
-        title: "Eliminating N+1 Queries & Slashing p95 API Latency",
-        problem: "High-traffic endpoints experienced 850ms p95 latency under concurrent loads due to unoptimized Prisma ORM query patterns and missing composite indexes.",
-        solution: "Eliminated N+1 queries through batched Prisma queries, added composite PostgreSQL indexes on high-frequency filters, and introduced Redis caching layers, cutting p95 response times by 79% down to 180ms.",
+        title: "Reducing Latency Across High-Traffic Services",
+        problem: "Eight or more services handled over 200,000 daily requests, with p95 API latency reaching 850ms.",
+        solution: "Removed N+1 queries, added composite indexes, and introduced Redis caching, reducing p95 latency to 180ms.",
       },
       {
-        title: "Multi-Service Architecture & RBAC Security",
-        problem: "Scaling 8+ client-facing microservices while maintaining consistent role-based access control, JWT verification, and clean service boundaries without introducing latency overhead.",
-        solution: "Implemented centralized JWT authentication and fine-grained RBAC middleware across NestJS and FastAPI services, standardizing API contracts and ensuring reliable inter-service communication.",
+        title: "Secure, Scalable Backend Modules",
+        problem: "Client requirements called for scalable APIs and secure authentication across backend modules and services.",
+        solution: "Built Python/FastAPI and NestJS services with PostgreSQL integrations and JWT/RBAC security, while coordinating delivery through scoped roadmaps and delegated tasks.",
       },
     ],
     keyLearnings: [
       "Database performance tuning through composite PostgreSQL indexing, query profiling, and Redis caching.",
-      "Full-stack feature delivery with NestJS, React.js, and Prisma, managing sprint workflows and peer code reviews.",
+      "Planning delivery from client requirements and coordinating engineering workflows.",
       "Architecting scalable backend microservices with robust JWT and RBAC security models.",
     ],
   },
@@ -80,46 +81,45 @@ const EXPERIENCE_DATA: ExperienceEntry[] = [
     period: "February 2025 – December 2025",
     location: "Remote (Karachi, Pakistan)",
     type: "Contract",
-    tech: ["Django", "NestJS", "React.js", "Python", "JavaScript", "PostgreSQL", "Redis", "Tailwind CSS", "REST APIs"],
+    tech: ["Django", "Django REST Framework", "Python", "PostgreSQL", "REST APIs"],
     responsibilities: [
-      "Built and shipped full-stack features, REST APIs, and checkout flows for commercial e-commerce platforms (ToyGalaxy Case Study & Off-White contributions) using Django, NestJS, and React.js.",
-      "Contributed to ToyGalaxy, supporting 2,500+ daily active users (DAUs) with zero downtime.",
-      "Optimized ORM queries, database indexes, and request validation pipelines to improve performance, response times, and system reliability during traffic spikes.",
+      "Developed and shipped backend features, Django/DRF REST APIs, and e-commerce functionality for ToyGalaxy and Off-White contributions, supporting a production platform serving 2,500+ daily active users.",
+      "Optimized Django ORM queries, database indexing, and request validation to remove performance bottlenecks and maintain stable API response times during peak traffic.",
     ],
     impact: [
       { metric: "2,500+", label: "DAUs Supported (ToyGalaxy)" },
-      { metric: "0", label: "Downtime During Traffic Spikes" },
-      { metric: "Full-Stack", label: "Django, NestJS & React.js" },
-      { metric: "REST", label: "APIs & Checkout Pipelines" },
+      { metric: "Django", label: "Backend Features Shipped" },
+      { metric: "DRF", label: "REST APIs Delivered" },
     ],
     challenges: [
       {
-        title: "High-Traffic Checkout Stability & ORM Bottlenecks",
-        problem: "Seasonal traffic surges on commercial e-commerce platforms led to database query bottlenecks and potential slowdowns during order processing.",
-        solution: "Tuned Django ORM queries with select_related/prefetch_related, restructured relational indexes, and tightened request validation pipelines to maintain zero downtime and consistent latency.",
+        title: "Maintaining API Performance During Peak Traffic",
+        problem: "Database query and request validation bottlenecks affected API response times during peak traffic.",
+        solution: "Optimized Django ORM queries, database indexes, and request validation to keep API response times stable.",
       },
     ],
     keyLearnings: [
       "Production Django ORM query optimization and relational schema indexing.",
-      "Delivering robust checkout flows and commercial e-commerce features with Django, NestJS, and React.js.",
+      "Developing backend features and REST APIs for production e-commerce platforms.",
     ],
   },
   {
-    role: "Full-Stack Developer Intern",
+    role: "Full-Stack Web Developer Intern",
     company: "TECHONFY IT",
     period: "April 2024 – September 2024",
     location: "Dhaka, Bangladesh",
     type: "Internship",
-    tech: ["Python", "Django", "Django REST Framework (DRF)", "TypeScript", "JavaScript", "REST APIs", "Git & GitHub"],
+    tech: ["Python", "Django", "Django REST Framework", "TypeScript", "JavaScript", "Docker", "Linux VPS"],
     responsibilities: [
-      "Full-Stack Developer Intern (July 2024 – September 2024): Shipped production features, REST APIs, and bug fixes across client web applications using Python, Django, and DRF within an Agile workflow.",
-      "Web Development Intern (April 2024 – June 2024): Built reusable frontend components, relational schemas, API integrations, and authentication flows using TypeScript and JavaScript.",
+      "Contributed to real-world web applications using Python, Django, and Django REST Framework, building experience in backend development and REST API integration.",
+      "Assisted with backend features, database operations, debugging, API testing, and frontend integration using JavaScript and TypeScript.",
+      "Deployed applications using Docker and Linux VPS, gaining experience with production environments and deployment workflows.",
     ],
     impact: [
-      { metric: "Agile", label: "Sprint Feature Delivery" },
+      { metric: "Docker", label: "Application Deployment" },
       { metric: "REST APIs", label: "Shipped with Django & DRF" },
       { metric: "TypeScript", label: "Reusable Components & Schemas" },
-      { metric: "Git PR", label: "Structured Code Reviews" },
+      { metric: "API Testing", label: "Backend Verification" },
     ],
     challenges: [
       {
@@ -152,12 +152,12 @@ interface ProjectSummary {
 
 const DATA = {
   name: "SHAMIUL SHAKIB",
-  title: "FULL-STACK SOFTWARE ENGINEER (NESTJS • REACT/NEXT.JS • PYTHON/DJANGO)",
+  title: "SOFTWARE ENGINEER | PYTHON DEVELOPER & AI SYSTEMS",
   tagline: "Building systems that scale.",
-  summary: "Full-Stack Software Engineer with 2+ years of hands-on experience building production-ready web applications, enterprise SaaS/ERP modules, e-commerce platforms, and AI-powered backend services. Core expertise includes TypeScript, NestJS, Node.js, React.js, Next.js, Python (Django/FastAPI), and PostgreSQL. Experienced in translating business requirements into modular architectures, optimizing application performance, integrating AI services, and delivering reliable software within Agile teams.",
+  summary: "Python Backend Engineer with 3 years of experience building production-grade backend systems, REST APIs, scalable web applications, and AI-powered solutions. Strong expertise in Python, Django, Django REST Framework, FastAPI, PostgreSQL, and Redis. Experienced in backend architecture, asynchronous processing, database optimization, API design, and system integration, with hands-on experience in LLM integration, RAG, and multi-agent workflows. Proficient in Docker, AWS, and CI/CD, with ownership of end-to-end development, technical problem-solving, and client collaboration.",
   profile: [
-    { label: "2+ YRS PRODUCTION FULL-STACK & BACKEND EXPERIENCE", color: "var(--text-primary)", bar: "var(--accent)" },
-    { label: "NESTJS • REACT / NEXT.JS • PYTHON / DJANGO", color: "var(--yellow)", bar: "var(--yellow)" },
+    { label: "3 YEARS OF BACKEND ENGINEERING EXPERIENCE", color: "var(--text-primary)", bar: "var(--accent)" },
+    { label: "PYTHON • DJANGO • FASTAPI • POSTGRESQL", color: "var(--yellow)", bar: "var(--yellow)" },
     { label: "ENTERPRISE SAAS/ERP & INDUSTRIAL IOT ARCHITECTURES", color: "var(--accent)", bar: "var(--accent)" },
     { label: "AI-POWERED CODE INTELLIGENCE & LLM WORKFLOWS", color: "var(--yellow)", bar: "var(--yellow)" },
     { label: "79% P95 LATENCY REDUCTION & DATABASE OPTIMIZATION", color: "var(--text-secondary)", bar: "var(--border-hover)" },
@@ -175,25 +175,25 @@ const DATA = {
       institution: "BANGLADESH UNIVERSITY OF BUSINESS AND TECHNOLOGY (BUBT)",
       degree: "B.Sc. in Computer Science & Engineering (CSE)",
       grade: "CGPA: 3.43 / 4.00",
-      period: "Jun 2023 – Nov 2026",
-      location: "Mirpur, Dhaka",
-      coursework: "Data Structures & Algorithms · System Design · Computer Networking · OOP · Database Systems · AI Systems"
+      period: "",
+      location: "Mirpur, Dhaka, Bangladesh",
+      coursework: ""
     },
     {
       institution: "GOVERNMENT GRAPHIC ARTS INSTITUTE",
       degree: "Diploma in Engineering (Graphic Design & Software Technology)",
       grade: "CGPA: 3.60 / 4.00",
-      period: "Jan 2020 – May 2023",
-      location: "Mohammadpur, Dhaka",
-      coursework: "Software Technology · Web Development · JavaScript · TypeScript · Python · React · Node.js · Django · REST APIs"
+      period: "",
+      location: "Mohammadpur, Dhaka, Bangladesh",
+      coursework: ""
     },
     {
       institution: "BAHARPUR HIGH SCHOOL",
       degree: "Secondary School Certificate (SSC — Science)",
       grade: "GPA: 4.93 / 5.00",
-      period: "2019",
-      location: "Rajbari",
-      coursework: "Science Major · Physics, Chemistry, Higher Mathematics, Biology"
+      period: "",
+      location: "Ranjbari, Bangladesh",
+      coursework: ""
     },
   ],
   certifications: [
@@ -275,6 +275,18 @@ const DATA = {
       tech: ["NestJS", "TypeScript", "LLM APIs", "PostgreSQL", "Docker"],
       meta: "Tested with 2,000+ users",
       icon: "🐇",
+    },
+    {
+      slug: "nestapi",
+      name: "NESTAPI",
+      title: "Open-Source Python Framework on FastAPI",
+      role: "Creator & Lead Maintainer",
+      badge: "OPEN SOURCE / PYPI",
+      isContribution: false,
+      desc: "Published a modular Python framework combining Django-inspired architecture with NestJS-style dependency injection, Guards, Interceptors, and lifecycle management.",
+      tech: ["Python", "FastAPI", "Pydantic", "Prisma ORM", "Typer"],
+      meta: "114/114 Passing Tests · PyPI",
+      icon: "🪺",
     },
     {
       slug: "autotaskx",
@@ -712,8 +724,8 @@ function SummarySection() {
           {/* Key stat chips */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "1.5rem" }}>
             {[
-              { icon: "⚡", label: "2+ YRS PRODUCTION" },
-              { icon: "⚙️", label: "NESTJS • REACT • DJANGO" },
+              { icon: "⚡", label: "3 YEARS EXPERIENCE" },
+              { icon: "⚙️", label: "PYTHON • FASTAPI • DJANGO" },
               { icon: "🚀", label: "79% P95 LATENCY REDUCTION" },
               { icon: "📡", label: "SUB-25MS REAL-TIME IoT" },
               { icon: "🤖", label: "AI CODE INTELLIGENCE" },
@@ -1060,7 +1072,7 @@ function EducationSection() {
                 </div>
 
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px", flexShrink: 0 }}>
-                  <span style={{
+                  {edu.period && <span style={{
                     fontSize: "11px",
                     letterSpacing: "0.1em",
                     padding: "3px 10px",
@@ -1070,7 +1082,7 @@ function EducationSection() {
                     fontFamily: "'JetBrains Mono', monospace",
                   }}>
                     {edu.period}
-                  </span>
+                  </span>}
                   <span style={{ fontSize: "11.5px", color: "var(--text-muted)" }}>
                     📍 {edu.location}
                   </span>
@@ -1078,7 +1090,7 @@ function EducationSection() {
               </div>
 
               {/* Coursework & Focus */}
-              <div style={{
+              {edu.coursework && <div style={{
                 paddingTop: "10px",
                 borderTop: "1px solid var(--border)",
                 display: "flex",
@@ -1092,7 +1104,7 @@ function EducationSection() {
                 <span style={{ fontSize: "12.5px", color: "var(--text-secondary)", lineHeight: 1.6 }}>
                   {edu.coursework}
                 </span>
-              </div>
+              </div>}
             </motion.div>
           ))}
         </div>
