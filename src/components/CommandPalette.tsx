@@ -217,7 +217,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: -8 }}
         transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+        className="relative z-10 w-full max-w-xl overflow-hidden rounded-[2px] border border-line bg-surface shadow-2xl"
       >
         <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
           <Search size={17} className="shrink-0 text-ink-muted" />
@@ -236,7 +236,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close command menu"
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
+            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
           >
             <X size={14} />
           </button>
@@ -269,7 +269,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                           type="button"
                           onMouseEnter={() => setActiveIndex(flatIndex)}
                           onClick={item.onSelect}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
+                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] px-3 py-2.5 text-left transition-colors ${
                             isActive
                               ? "bg-surface-elevated text-ink"
                               : "text-ink-secondary hover:bg-surface-elevated"
@@ -286,7 +286,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                                 size="sm"
                               />
                             ) : (
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-elevated text-ink-secondary">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-line bg-surface-elevated text-ink-secondary">
                                 {item.icon}
                               </div>
                             )}

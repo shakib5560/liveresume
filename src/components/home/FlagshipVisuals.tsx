@@ -31,13 +31,13 @@ export function AutoTaskXSchematic() {
   ];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+    <div className="flex h-full flex-col justify-between rounded-[2px] border border-line bg-canvas p-5">
       <div className="mb-3.5 flex items-center justify-between border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           serving-topology.arch
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
+          <span className="h-1.5 w-1.5 rounded-[1px] bg-emerald" />
           PROD · SUB-25MS
         </span>
       </div>
@@ -46,7 +46,7 @@ export function AutoTaskXSchematic() {
         {layers.map((layer, idx) => (
           <React.Fragment key={layer.tier}>
             <div
-              className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 ${
+              className={`flex items-center justify-between gap-3 rounded-[2px] border px-3.5 py-2.5 ${
                 layer.accent
                   ? "border-accent/40 bg-accent-soft"
                   : "border-line bg-surface"
@@ -94,7 +94,7 @@ export function GitRabbitSchematic() {
   ];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+    <div className="flex h-full flex-col justify-between rounded-[2px] border border-line bg-canvas p-5">
       <div className="mb-3.5 flex items-center justify-between border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           multi-agent-pipeline.graph
@@ -104,7 +104,7 @@ export function GitRabbitSchematic() {
         </span>
       </div>
 
-      <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl border border-line bg-surface p-3 text-center">
+      <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-[2px] border border-line bg-surface p-3 text-center">
         <div>
           <div className="font-mono text-[10px] text-ink-muted">TRADITIONAL</div>
           <div className="text-[11px] font-medium text-ink-secondary line-through">
@@ -124,7 +124,7 @@ export function GitRabbitSchematic() {
         {agents.map((agent, i) => (
           <div
             key={agent.name}
-            className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3.5 py-2"
+            className="flex items-center justify-between gap-2 rounded-[2px] border border-line bg-surface px-3.5 py-2"
           >
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="font-mono text-[10px] text-ink-muted">
@@ -146,7 +146,7 @@ export function GitRabbitSchematic() {
         ))}
       </div>
 
-      <div className="mt-3 flex items-center justify-between rounded-xl border border-accent/30 bg-accent-soft px-3.5 py-2 font-mono text-[10.5px] text-accent">
+      <div className="mt-3 flex items-center justify-between rounded-[2px] border border-accent/30 bg-accent-soft px-3.5 py-2 font-mono text-[10.5px] text-accent">
         <span className="flex items-center gap-1.5 font-medium">
           <ShieldCheck size={13} />
           Zero-Noise Policy Filter
@@ -159,7 +159,7 @@ export function GitRabbitSchematic() {
 
 export function NestAPISchematic() {
   return (
-    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+    <div className="flex h-full flex-col justify-between rounded-[2px] border border-line bg-canvas p-5">
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           $ pip install &quot;nestapi-framework[all]&quot;
@@ -170,7 +170,7 @@ export function NestAPISchematic() {
         </span>
       </div>
 
-      <pre className="overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-[11.5px] leading-relaxed text-ink-secondary">
+      <pre className="overflow-x-auto rounded-[2px] border border-line bg-surface p-4 font-mono text-[11.5px] leading-relaxed text-ink-secondary">
         <code>
           <span className="text-ink-muted">
             # NestAPI v3.0.0 — AOT O(1) DI + @App + Prisma SAVEPOINTs
@@ -212,7 +212,7 @@ export function NestAPISchematic() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-line bg-surface px-2.5 py-2 text-center"
+            className="rounded-[2px] border border-line bg-surface px-2.5 py-2 text-center"
           >
             <div className="font-mono text-xs font-semibold text-accent">
               {stat.val}

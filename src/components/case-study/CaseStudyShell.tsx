@@ -162,7 +162,7 @@ export default function CaseStudyShell({
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="obsidian-card rounded-2xl px-4 py-3.5"
+                  className="obsidian-card rounded-[2px] px-4 py-3.5"
                 >
                   <div className="font-mono text-lg font-bold text-accent tabular-nums">
                     {m.value}
@@ -221,7 +221,7 @@ export default function CaseStudyShell({
           </p>
           <TransitionLink
             href={`/projects/${nextProject.slug}`}
-            className="obsidian-card group mt-4 flex flex-col justify-between gap-4 rounded-2xl p-6 transition-colors hover:border-line-hover sm:flex-row sm:items-center"
+            className="obsidian-card group mt-4 flex flex-col justify-between gap-4 rounded-[2px] p-6 transition-colors hover:border-line-hover sm:flex-row sm:items-center"
           >
             <div className="flex items-center gap-4">
               <ProjectLogo

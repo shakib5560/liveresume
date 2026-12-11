@@ -86,7 +86,7 @@ export default function ProjectLogo({
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${containerBg} ${sizeMap[size]}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[2px] border ${containerBg} ${sizeMap[size]}`}
     >
       {logo ? (
         <div className="relative h-full w-full">

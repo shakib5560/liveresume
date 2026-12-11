@@ -19,6 +19,7 @@
   --color-emerald-soft: var(--emerald-soft);
 
   --font-display: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 
@@ -29,15 +30,15 @@
   --radius-lg: 2px;
   --radius-xl: 2px;
   --radius-2xl: 2px;
-  --radius-3xl: 3px;
+  --radius-3xl: 2px;
 }
 
 :root {
-  --bg: #09090b;
+  --bg: #0b0b0d;
   --surface: #111114;
-  --surface-2: #18181c;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
+  --surface-2: #17171b;
+  --border: rgba(255, 255, 255, 0.085);
+  --border-hover: rgba(255, 255, 255, 0.19);
   --text-primary: #fafafa;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
@@ -48,7 +49,20 @@
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.12);
 
-  /* Kinetic background art tokens */
+  /* Etched architectural ambient background art tokens (3%–8% subtlety) */
+  --ambient-contour: rgba(255, 255, 255, 0.052);
+  --ambient-contour-muted: rgba(255, 255, 255, 0.028);
+  --ambient-trace: rgba(250, 250, 250, 0.11);
+  --ambient-trace-warm: rgba(250, 204, 21, 0.1);
+  --ambient-node: rgba(255, 255, 255, 0.12);
+  --ambient-code: rgba(228, 228, 231, 0.068);
+  --ambient-code-muted: rgba(212, 212, 216, 0.048);
+  --ambient-watermark: rgba(255, 255, 255, 0.036);
+  --ambient-glow-primary: rgba(250, 204, 21, 0.062);
+  --ambient-glow-slate: rgba(148, 163, 184, 0.055);
+  --ambient-glow-neutral: rgba(255, 255, 255, 0.045);
+
+  /* Legacy kinetic tokens preserved for SignatureMark compatibility */
   --art-stroke: rgba(255, 255, 255, 0.055);
   --art-stroke-muted: rgba(255, 255, 255, 0.032);
   --art-code: rgba(250, 250, 250, 0.055);
@@ -59,8 +73,8 @@
   --bg: #faf9f6;
   --surface: #ffffff;
   --surface-2: #f3f2ee;
-  --border: rgba(17, 24, 39, 0.09);
-  --border-hover: rgba(17, 24, 39, 0.22);
+  --border: rgba(17, 24, 39, 0.095);
+  --border-hover: rgba(17, 24, 39, 0.24);
   --text-primary: #111114;
   --text-secondary: #4b5563;
   --text-muted: #6b7280;
@@ -71,7 +85,20 @@
   --emerald: #059669;
   --emerald-soft: rgba(5, 150, 105, 0.1);
 
-  /* Kinetic background art tokens (light mode) */
+  /* Etched architectural ambient background art tokens (light mode) */
+  --ambient-contour: rgba(17, 24, 39, 0.065);
+  --ambient-contour-muted: rgba(17, 24, 39, 0.035);
+  --ambient-trace: rgba(17, 24, 39, 0.11);
+  --ambient-trace-warm: rgba(161, 98, 7, 0.11);
+  --ambient-node: rgba(17, 24, 39, 0.14);
+  --ambient-code: rgba(17, 24, 39, 0.065);
+  --ambient-code-muted: rgba(17, 24, 39, 0.048);
+  --ambient-watermark: rgba(17, 24, 39, 0.042);
+  --ambient-glow-primary: rgba(202, 138, 4, 0.065);
+  --ambient-glow-slate: rgba(100, 116, 139, 0.055);
+  --ambient-glow-neutral: rgba(17, 24, 39, 0.035);
+
+  /* Legacy kinetic tokens (light mode) */
   --art-stroke: rgba(17, 24, 39, 0.07);
   --art-stroke-muted: rgba(17, 24, 39, 0.04);
   --art-code: rgba(17, 24, 39, 0.06);
@@ -121,61 +148,97 @@
   filter: none;
 }
 
-/* Obsidian specular card surface */
+/* Obsidian specular architectural card surface */
 .obsidian-card {
   background-color: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
 }
 
 .light .obsidian-card {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-/* Restrained warm golden radial spotlight */
+/* Translucent floating callout surface */
+.obsidian-glass {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 29, 0.86) 0%,
+    rgba(15, 15, 18, 0.92) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.light .obsidian-glass {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  box-shadow: 0 14px 36px rgba(17, 24, 39, 0.08);
+}
+
+/* Restrained editorial radial spotlights */
 .hero-ambient {
   background: radial-gradient(
-    ellipse 60% 42% at 50% 0%,
-    rgba(250, 204, 21, 0.07) 0%,
-    rgba(250, 204, 21, 0.02) 45%,
-    transparent 75%
+    ellipse 58% 40% at 50% 0%,
+    rgba(250, 204, 21, 0.06) 0%,
+    rgba(250, 204, 21, 0.015) 48%,
+    transparent 76%
   );
 }
 
 .light .hero-ambient {
   background: radial-gradient(
-    ellipse 60% 42% at 50% 0%,
-    rgba(202, 138, 4, 0.08) 0%,
-    transparent 72%
+    ellipse 58% 40% at 50% 0%,
+    rgba(202, 138, 4, 0.07) 0%,
+    transparent 74%
   );
 }
 
 .spotlight-gold {
   background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    rgba(250, 204, 21, 0.14) 0%,
+    ellipse 85% 58% at 50% 0%,
+    rgba(250, 204, 21, 0.13) 0%,
     rgba(250, 204, 21, 0.03) 50%,
-    transparent 80%
+    transparent 82%
   );
 }
 
 .light .spotlight-gold {
   background: radial-gradient(
-    ellipse 80% 55% at 50% 0%,
-    rgba(202, 138, 4, 0.12) 0%,
+    ellipse 85% 58% at 50% 0%,
+    rgba(202, 138, 4, 0.1) 0%,
+    transparent 80%
+  );
+}
+
+.spotlight-steel {
+  background: radial-gradient(
+    ellipse 82% 52% at 50% 0%,
+    rgba(148, 163, 184, 0.1) 0%,
+    rgba(148, 163, 184, 0.02) 52%,
+    transparent 80%
+  );
+}
+
+.light .spotlight-steel {
+  background: radial-gradient(
+    ellipse 82% 52% at 50% 0%,
+    rgba(100, 116, 139, 0.08) 0%,
     transparent 78%
   );
 }
 
 /* Subtle architectural dot matrix */
 .dot-matrix {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
 .light .dot-matrix {
-  background-image: radial-gradient(rgba(17, 24, 39, 0.14) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(17, 24, 39, 0.15) 1px, transparent 1px);
+  background-size: 14px 14px;
 }
 
 /* Thin subtle scrollbar */
@@ -193,25 +256,126 @@
   border-radius: 1px;
 }
 
-/* ─── Kinetic Architectural Background Art Animations ─────────────────── */
-@keyframes art-pulse-flow {
-  0% {
-    stroke-dashoffset: 1600;
-  }
+/* ─── Ambient Architectural Background Animations (GPU-Composited Only) ─── */
+@keyframes ambient-drift-a {
+  0%,
   100% {
-    stroke-dashoffset: -1600;
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(14px, -10px, 0);
   }
 }
 
-@keyframes art-pulse-flow-reverse {
-  0% {
-    stroke-dashoffset: -1600;
-  }
+@keyframes ambient-drift-b {
+  0%,
   100% {
-    stroke-dashoffset: 1600;
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 12px, 0);
   }
 }
 
+@keyframes ambient-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0);
+  }
+  50% {
+    transform: translate3d(10px, 8px, 0);
+  }
+}
+
+@keyframes ambient-trace-forward {
+  0% {
+    stroke-dashoffset: 2600;
+  }
+  100% {
+    stroke-dashoffset: -2600;
+  }
+}
+
+@keyframes ambient-trace-reverse {
+  0% {
+    stroke-dashoffset: -2600;
+  }
+  100% {
+    stroke-dashoffset: 2600;
+  }
+}
+
+@keyframes ambient-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes ambient-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, 13px, 0);
+  }
+}
+
+@keyframes ambient-line-cycle {
+  0%,
+  12% {
+    opacity: 0.35;
+  }
+  26%,
+  74% {
+    opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes ambient-glow-breathe-a {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+@keyframes ambient-glow-breathe-b {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-22px, 16px, 0) scale(1.08);
+  }
+}
+
+@keyframes ambient-caret-blink {
+  0%,
+  48% {
+    opacity: 0.9;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Connector animations preserved for SignatureMark */
 @keyframes art-connector-pulse {
   0% {
     stroke-dashoffset: 840;
@@ -221,82 +385,104 @@
   }
 }
 
-@keyframes art-float-slow {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -10px, 0);
-  }
-}
-
 @keyframes art-node-ping {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.3;
     transform: scale(1);
   }
   50% {
-    opacity: 0.85;
-    transform: scale(1.45);
+    opacity: 0.75;
+    transform: scale(1.3);
   }
 }
 
-@keyframes art-cursor-blink {
-  0%,
-  49% {
-    opacity: 0.7;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
+.ambient-drift-1 {
+  animation: ambient-drift-a 32s ease-in-out infinite;
+  will-change: transform;
 }
 
-.art-ribbon-pulse-1 {
-  stroke-dasharray: 110 1490;
-  animation: art-pulse-flow 14s linear infinite;
+.ambient-drift-2 {
+  animation: ambient-drift-b 38s ease-in-out infinite;
+  will-change: transform;
 }
 
-.art-ribbon-pulse-2 {
-  stroke-dasharray: 90 1510;
-  animation: art-pulse-flow-reverse 19s linear infinite;
+.ambient-drift-3 {
+  animation: ambient-drift-c 28s ease-in-out infinite;
+  will-change: transform;
 }
 
-.art-ribbon-pulse-3 {
-  stroke-dasharray: 140 1460;
-  animation: art-pulse-flow 25s linear infinite;
-  animation-delay: -6s;
+.ambient-trace-1 {
+  stroke-dasharray: 96 2504;
+  animation: ambient-trace-forward 26s linear infinite;
+}
+
+.ambient-trace-2 {
+  stroke-dasharray: 82 2518;
+  animation: ambient-trace-reverse 34s linear infinite;
+  animation-delay: -11s;
+}
+
+.ambient-trace-3 {
+  stroke-dasharray: 108 2492;
+  animation: ambient-trace-forward 31s linear infinite;
+  animation-delay: -19s;
+}
+
+.ambient-float-1 {
+  animation: ambient-float-a 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-float-2 {
+  animation: ambient-float-b 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-line-fade {
+  animation: ambient-line-cycle 14s ease-in-out infinite;
+}
+
+.ambient-glow-1 {
+  animation: ambient-glow-breathe-a 30s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-glow-2 {
+  animation: ambient-glow-breathe-b 36s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.ambient-caret {
+  animation: ambient-caret-blink 1.05s steps(1, end) infinite;
 }
 
 .art-connector-beam {
-  stroke-dasharray: 72 768;
-  animation: art-connector-pulse 7.5s linear infinite;
-}
-
-.art-float-code {
-  animation: art-float-slow 16s ease-in-out infinite;
+  stroke-dasharray: 64 776;
+  animation: art-connector-pulse 9s linear infinite;
 }
 
 .art-node-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: art-node-ping 4.5s ease-in-out infinite;
-}
-
-.art-cursor {
-  animation: art-cursor-blink 1.2s steps(1, end) infinite;
+  animation: art-node-ping 5.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .art-ribbon-pulse-1,
-  .art-ribbon-pulse-2,
-  .art-ribbon-pulse-3,
+  .ambient-drift-1,
+  .ambient-drift-2,
+  .ambient-drift-3,
+  .ambient-trace-1,
+  .ambient-trace-2,
+  .ambient-trace-3,
+  .ambient-float-1,
+  .ambient-float-2,
+  .ambient-line-fade,
+  .ambient-glow-1,
+  .ambient-glow-2,
+  .ambient-caret,
   .art-connector-beam,
-  .art-float-code,
-  .art-node-pulse,
-  .art-cursor {
+  .art-node-pulse {
     animation: none !important;
   }
 }

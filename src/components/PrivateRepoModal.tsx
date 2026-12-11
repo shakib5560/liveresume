@@ -71,12 +71,12 @@ export default function PrivateRepoModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl"
+            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[2px] border border-line bg-surface shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-line bg-surface-elevated px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-sm border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
                   <Lock size={11} />
                   Private Repository
                 </span>
@@ -85,7 +85,7 @@ export default function PrivateRepoModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
               >
                 <X size={15} />
               </button>
@@ -112,7 +112,7 @@ export default function PrivateRepoModal({
                 intellectual property terms.
               </p>
 
-              <div className="mt-4 rounded-xl border border-line bg-canvas p-4">
+              <div className="mt-4 rounded-[2px] border border-line bg-canvas p-4">
                 <p className="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
                   For Engineering Managers &amp; Reviewers
                 </p>
@@ -127,7 +127,7 @@ export default function PrivateRepoModal({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[44px] items-center justify-between rounded-xl bg-[#25D366] px-4 py-3 text-xs font-semibold text-[#06180d] transition-opacity hover:opacity-90"
+                  className="flex min-h-[44px] items-center justify-between rounded-[2px] bg-[#25D366] px-4 py-3 text-xs font-semibold text-[#06180d] transition-opacity hover:opacity-90"
                 >
                   <span className="flex items-center gap-2.5">
                     <MessageCircle size={16} />
@@ -138,7 +138,7 @@ export default function PrivateRepoModal({
 
                 <a
                   href={emailUrl}
-                  className="flex min-h-[44px] items-center justify-between rounded-xl border border-line bg-canvas px-4 py-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="flex min-h-[44px] items-center justify-between rounded-[2px] border border-line bg-canvas px-4 py-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                 >
                   <span className="flex items-center gap-2.5">
                     <Mail size={16} />
@@ -155,7 +155,7 @@ export default function PrivateRepoModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="cursor-pointer rounded-lg border border-line px-3 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                  className="cursor-pointer rounded-[2px] border border-line px-3 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
                 >
                   Close [ESC]
                 </button>

@@ -43,6 +43,134 @@ export function SignatureMark({ className = "h-12 w-48" }: SignatureMarkProps) {
 }
 
 /**
+ * Minimal 3-ray editorial spark mark (inspired by studio annotations).
+ */
+export function SparkTicks({
+  variant = "corner",
+  className = "",
+}: {
+  variant?: "corner" | "crown";
+  className?: string;
+}) {
+  if (variant === "crown") {
+    return (
+      <svg
+        width="26"
+        height="12"
+        viewBox="0 0 26 12"
+        fill="none"
+        aria-hidden="true"
+        className={className}
+      >
+        <path
+          d="M5 10L2 3M13 9V1M21 10L24 3"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M13 2.5L11.5 6.5M6.5 3.5L8.2 7.2M2.5 9.5L6.5 10.5"
+        stroke="currentColor"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+/**
+ * Subtle editorial annotation with italic serif copy and curved leader arrow.
+ */
+export function EditorialNote({
+  label,
+  arrow = "down-right",
+  accent = false,
+  className = "",
+}: {
+  label: string;
+  arrow?: "down-right" | "down-left" | "up-right";
+  accent?: boolean;
+  className?: string;
+}) {
+  const colorClass = accent ? "text-accent/85" : "text-ink-muted/75";
+
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none inline-flex items-center gap-1.5 select-none ${colorClass} ${className}`}
+    >
+      {arrow === "up-right" && (
+        <>
+          <span className="font-serif text-sm tracking-wide italic">{label}</span>
+          <svg width="34" height="24" viewBox="0 0 34 24" fill="none">
+            <path
+              d="M2 21C14 20 24 14 29 3M29 3L23.5 5M29 3L30.5 8.5"
+              stroke="currentColor"
+              strokeWidth="1.05"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </>
+      )}
+      {arrow === "down-right" && (
+        <div className="flex flex-col items-start">
+          <span className="font-serif text-sm tracking-wide italic">{label}</span>
+          <svg
+            width="34"
+            height="24"
+            viewBox="0 0 34 24"
+            fill="none"
+            className="ml-4 -mt-0.5"
+          >
+            <path
+              d="M3 2C6 13 15 19 29 20M29 20L24 16M29 20L24.5 23"
+              stroke="currentColor"
+              strokeWidth="1.05"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      )}
+      {arrow === "down-left" && (
+        <div className="flex flex-col items-end">
+          <span className="font-serif text-sm tracking-wide italic">{label}</span>
+          <svg
+            width="32"
+            height="28"
+            viewBox="0 0 32 28"
+            fill="none"
+            className="mr-4 -mt-0.5"
+          >
+            <path
+              d="M28 2C27 13 19 21 6 24M6 24L11.5 20.5M6 24L11 26.5"
+              stroke="currentColor"
+              strokeWidth="1.05"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * Animated kinetic architectural connector line weaving between editorial sections.
  */
 export function FlowConnector({
@@ -65,27 +193,28 @@ export function FlowConnector({
       <svg
         viewBox="0 0 800 76"
         fill="none"
-        className="h-16 w-full max-w-[740px] text-ink-muted/25"
+        className="h-14 w-full max-w-[740px] text-ink-muted/20"
         preserveAspectRatio="none"
       >
         <path
           d={pathD}
           stroke="currentColor"
-          strokeWidth="1.15"
-          strokeDasharray="3 6"
+          strokeWidth="1"
+          strokeDasharray="3 7"
         />
         <path
           d={pathD}
           stroke="var(--accent)"
-          strokeOpacity="0.65"
-          strokeWidth="1.5"
+          strokeOpacity="0.4"
+          strokeWidth="1.25"
           strokeLinecap="round"
           className="art-connector-beam"
         />
-        <circle
-          cx="400"
-          cy="66"
-          r="2.5"
+        <rect
+          x="398"
+          y="64"
+          width="4"
+          height="4"
           fill="var(--accent)"
           className="art-node-pulse"
         />

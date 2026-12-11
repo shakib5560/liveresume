@@ -3,8 +3,19 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Award, BadgeCheck, GraduationCap, Mic } from "lucide-react";
-import { FlowConnector, SignatureMark } from "@/components/SignatureMark";
+import {
+  ArrowUpRight,
+  Award,
+  BadgeCheck,
+  GraduationCap,
+  Lock,
+  Mic,
+} from "lucide-react";
+import {
+  FlowConnector,
+  SignatureMark,
+  SparkTicks,
+} from "@/components/SignatureMark";
 import {
   ACHIEVEMENTS_DATA,
   CERTIFICATIONS_DATA,
@@ -16,67 +27,133 @@ export default function CredentialsSection() {
   return (
     <section id="credentials" className="relative scroll-mt-24 overflow-hidden">
       <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 md:py-24">
-        {/* ─── Large Framed Founder / Personal Narrative Spotlight Card ─── */}
+        {/* ─── Screenshot 8: Browser-Framed "Meet the Engineer" Spotlight ─── */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="obsidian-card relative overflow-hidden rounded-[2px] px-6 py-12 text-center sm:px-12 md:py-16"
+          viewport={{ once: true, amount: 0.14 }}
+          transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
+          className="obsidian-card relative overflow-hidden rounded-[2px]"
         >
-          {/* Dimmed Architectural Grid Backdrop at Top */}
-          <div
-            aria-hidden="true"
-            className="dot-matrix pointer-events-none absolute inset-x-0 top-0 h-56 opacity-30 [mask-image:linear-gradient(to_bottom,black,transparent)]"
-          />
-          <div
-            aria-hidden="true"
-            className="spotlight-gold pointer-events-none absolute inset-x-0 top-0 h-64"
-          />
-
-          <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
-            {/* Centered Portrait Emerging from Obsidian Vignette */}
-            <div className="relative h-36 w-36 overflow-hidden rounded-[2px] border border-white/12 bg-surface-elevated shadow-[0_16px_50px_rgba(0,0,0,0.65)] sm:h-44 sm:w-44 light:border-line">
-              <Image
-                src="/profile1.png"
-                alt={SITE_CONFIG.name}
-                fill
-                sizes="176px"
-                className="object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-surface via-surface/50 to-transparent"
-              />
+          {/* Minimalist Architectural Browser Chrome Bar */}
+          <div className="relative z-20 flex items-center justify-between border-b border-line bg-surface-elevated/80 px-4 py-2.5 backdrop-blur-md">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2 w-2 rounded-[1px] bg-ink-muted/35" />
+              <span className="h-2 w-2 rounded-[1px] bg-ink-muted/35" />
+              <span className="h-2 w-2 rounded-[1px] bg-ink-muted/35" />
             </div>
 
-            <p className="mt-6 font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
-              About the Engineer
-            </p>
+            <div className="inline-flex items-center gap-1.5 rounded-[2px] border border-line bg-canvas/85 px-4 py-1 font-mono text-[11px] text-ink-muted">
+              <Lock size={10} className="text-ink-muted/80" />
+              <span>{SITE_CONFIG.website}/about</span>
+            </div>
 
-            <h2 className="mt-2.5 font-display text-2xl leading-[1.15] font-extrabold tracking-[-0.02em] text-ink sm:text-4xl">
-              Meet <span className="text-accent">{SITE_CONFIG.name}</span>,{" "}
-              Software Engineer · Python Backend &amp; AI Systems
-            </h2>
+            <span className="hidden font-mono text-[10px] tracking-widest text-ink-muted/70 uppercase sm:inline">
+              PROFILE // 01
+            </span>
+          </div>
 
-            <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-ink-secondary sm:text-[15.5px]">
-              {SITE_CONFIG.summary}
-            </p>
+          {/* Upper Stage: Dimmed GitRabbit & AutoTaskX PC-View Backdrop + Foreground me2.png Cutout */}
+          <div className="relative overflow-hidden">
+            {/* Dimmed Product PC-View Collage Backdrop */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-[330px] overflow-hidden select-none sm:h-[385px] md:h-[420px]"
+            >
+              {/* Subtle Architectural Dot Grid Behind Collage */}
+              <div className="dot-matrix absolute inset-0 opacity-20" />
 
-            <div className="mt-7 flex flex-col items-center">
-              <SignatureMark className="h-12 w-48 text-ink/90" />
-              <span className="mt-1 font-mono text-[10.5px] text-ink-muted">
-                {SITE_CONFIG.location}
-              </span>
+              {/* Left Dimmed Backdrop: GitRabbit MacBook Mockup */}
+              <div className="absolute top-2 -left-10 h-[280px] w-[58%] -rotate-2 opacity-[0.38] brightness-[0.82] sm:-left-6 sm:h-[340px] md:h-[380px] light:opacity-[0.26]">
+                <Image
+                  src="/GitRabbit AI Code Review MacBook Mockup(1).png"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 60vw, 560px"
+                  className="object-contain object-left"
+                />
+              </div>
+
+              {/* Right Dimmed Backdrop: AutoTaskX Laptop Mockup (Dark-Graded for Obsidian Cohesion) */}
+              <div className="absolute top-3 -right-10 h-[280px] w-[58%] rotate-2 opacity-[0.22] brightness-[0.6] contrast-[1.08] saturate-[0.75] sm:-right-6 sm:h-[340px] md:h-[380px] light:opacity-[0.25] light:brightness-95 light:saturate-90">
+                <Image
+                  src="/AutoTaskX Textile SaaS Laptop Mockup(1).png"
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 60vw, 560px"
+                  className="object-contain object-right"
+                />
+              </div>
+
+              {/* Atmospheric Side Vignettes + Deep Bottom Obsidian Dissolve */}
+              <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_75%_at_50%_38%,transparent_18%,var(--surface)_100%)]" />
+              <div className="absolute inset-x-0 bottom-0 h-52 bg-gradient-to-t from-surface via-surface/92 to-transparent" />
+            </div>
+
+            {/* Foreground Cutout Portrait (`me2.png`) + Editorial Intro Stack */}
+            <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-6 pt-10 pb-12 text-center sm:px-12 sm:pt-12 md:pb-16">
+              {/* Studio Cutout Portrait Stage */}
+              <div className="relative flex h-[245px] w-[245px] items-end justify-center sm:h-[295px] sm:w-[295px] md:h-[330px] md:w-[330px]">
+                {/* Soft Warm Rim Halo Behind Shoulders */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-10 h-52 w-52 rounded-full bg-accent/[0.09] blur-[75px]"
+                />
+                <div
+                  className="relative h-full w-full"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to bottom, black 72%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, black 72%, transparent 100%)",
+                  }}
+                >
+                  <Image
+                    src="/me2.png"
+                    alt={`${SITE_CONFIG.name} — Software Engineer`}
+                    fill
+                    sizes="(max-width: 640px) 245px, (max-width: 768px) 295px, 330px"
+                    className="object-contain object-bottom drop-shadow-[0_18px_36px_rgba(0,0,0,0.65)] light:drop-shadow-[0_10px_24px_rgba(17,24,39,0.16)]"
+                  />
+                </div>
+              </div>
+
+              {/* Centered 3-Ray Crown Spark + Intro Stack Overlapping Lower Fade */}
+              <div className="-mt-7 flex flex-col items-center">
+                <SparkTicks
+                  variant="crown"
+                  className="mb-2.5 text-ink/65"
+                />
+
+                <p className="font-mono text-[10.5px] font-semibold tracking-[0.24em] text-ink-muted uppercase">
+                  Introducing the Engineer
+                </p>
+
+                <h2 className="mt-3 font-display text-2xl leading-[1.13] font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+                  Meet <span className="text-accent">{SITE_CONFIG.name}</span>,
+                  Software Engineer · Python Backend &amp; AI Systems
+                </h2>
+
+                <p className="mt-5 max-w-[65ch] text-sm leading-relaxed text-ink-secondary sm:text-[15.5px]">
+                  {SITE_CONFIG.summary}
+                </p>
+
+                <div className="mt-7 flex flex-col items-center">
+                  <SignatureMark className="h-12 w-48 text-ink/90" />
+                  <span className="mt-1 font-mono text-[10.5px] tracking-wider text-ink-muted">
+                    {SITE_CONFIG.location}
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>
 
         {/* ─── Academic Foundation, Honors & Verified Certifications ─── */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Left Column: Education + Honors & Talks */}
           <div className="flex flex-col gap-6">
-            <div className="obsidian-card rounded-2xl p-6">
+            <div className="obsidian-card rounded-[2px] p-6">
               <div className="mb-4 flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 <GraduationCap size={15} className="text-accent" />
                 <span>Education</span>
@@ -109,7 +186,7 @@ export default function CredentialsSection() {
               </div>
             </div>
 
-            <div className="obsidian-card rounded-2xl p-6">
+            <div className="obsidian-card rounded-[2px] p-6">
               <div className="mb-4 flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
                 <Award size={15} className="text-accent" />
                 <span>Honors &amp; Talks</span>
@@ -121,9 +198,9 @@ export default function CredentialsSection() {
                   return (
                     <div
                       key={ach.title}
-                      className="flex items-start gap-3.5 rounded-xl border border-line bg-canvas p-4"
+                      className="flex items-start gap-3.5 rounded-[2px] border border-line bg-canvas p-4"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-accent">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-line bg-surface text-accent">
                         <Icon size={16} />
                       </div>
                       <div>
@@ -145,7 +222,7 @@ export default function CredentialsSection() {
           </div>
 
           {/* Right Column: Verified Certifications */}
-          <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6">
+          <div className="obsidian-card flex flex-col justify-between rounded-[2px] p-6">
             <div>
               <div className="mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2 font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
@@ -157,7 +234,7 @@ export default function CredentialsSection() {
                 </span>
               </div>
 
-              <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-canvas">
+              <div className="divide-y divide-line overflow-hidden rounded-[2px] border border-line bg-canvas">
                 {CERTIFICATIONS_DATA.map((cert) => (
                   <a
                     key={cert.title}
