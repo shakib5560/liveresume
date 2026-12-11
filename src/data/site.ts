@@ -102,9 +102,9 @@ export const TELEMETRY_HIGHLIGHTS = [
     sub: "8+ scaled services",
   },
   {
-    metric: "PyPI",
-    label: "Open-Source",
-    sub: "114/114 passing tests",
+    metric: "v3.0.0",
+    label: "NestAPI on PyPI",
+    sub: "AOT DI · Prisma · FastAPI",
   },
 ];
 

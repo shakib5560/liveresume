@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight, Play, Sparkles } from "lucide-react";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectLogo from "@/components/ProjectLogo";
+import { FlowConnector } from "@/components/SignatureMark";
 import {
   AutoTaskXSchematic,
   GitRabbitSchematic,
@@ -23,16 +25,21 @@ const FILTER_OPTIONS: ("All" | ProjectCategory)[] = [
   "Frontend & UI",
 ];
 
-function renderFlagshipVisual(slug: string) {
-  if (slug === "autotaskx") return <AutoTaskXSchematic />;
-  if (slug === "gitrabbit") return <GitRabbitSchematic />;
-  return <NestAPISchematic />;
-}
+type BlueprintSlug = "autotaskx" | "nestapi" | "gitrabbit";
 
 export default function ProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<"All" | ProjectCategory>(
     "All"
   );
+  const [activeBlueprint, setActiveBlueprint] =
+    useState<BlueprintSlug>("nestapi");
+
+  // Order for 3-card elevated showcase: [Left: AutoTaskX, Center Elevated: NestAPI v3.0.0, Right: GitRabbit]
+  const orderedFlagships = [
+    FLAGSHIP_PROJECTS.find((p) => p.slug === "autotaskx"),
+    FLAGSHIP_PROJECTS.find((p) => p.slug === "nestapi"),
+    FLAGSHIP_PROJECTS.find((p) => p.slug === "gitrabbit"),
+  ].filter((p): p is NonNullable<typeof p> => Boolean(p));
 
   const filteredProduction =
     activeCategory === "All"
@@ -40,74 +47,103 @@ export default function ProjectsSection() {
       : PRODUCTION_PROJECTS.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="work" className="scroll-mt-16 border-b border-line">
-      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-24">
-        {/* Section Heading */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <p className="font-mono text-xs font-medium tracking-widest text-accent uppercase">
-              Selected Work
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-              Flagship Systems &amp; Production Engineering
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-ink-secondary">
-            Organized from core distributed architectures and open-source
-            frameworks down to client platforms and UI design systems.
+    <section id="work" className="relative scroll-mt-24 overflow-hidden">
+      <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 md:py-24">
+        {/* Centered Flagship Section Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
+            Selected Flagship Systems
           </p>
-        </div>
+          <h2 className="mt-3 font-display text-3xl leading-[1.12] font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+            Architectures &amp; <span className="text-accent">Open Source</span>{" "}
+            Built for Scale
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+            From boot-time AOT Python frameworks on PyPI to sub-25ms industrial
+            IoT ERP gateways and multi-agent repository intelligence.
+          </p>
+        </motion.div>
 
-        {/* ─── Tier 1: Flagship Case Studies (50/50 Split Bento Cards) ─────── */}
-        <div className="mt-10 flex flex-col gap-6">
-          {FLAGSHIP_PROJECTS.map((proj, idx) => (
-            <article
-              key={proj.slug}
-              className="group grid grid-cols-1 gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-line-hover sm:p-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8"
-            >
-              {/* Left Info Column */}
-              <div className="flex flex-col justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-3.5">
-                      <ProjectLogo
-                        slug={proj.slug}
-                        name={proj.name}
-                        logo={proj.logo}
-                        treatment={proj.logoTreatment}
-                        isWordmark={proj.logoIsWordmark}
-                        size="md"
-                      />
-                      <div>
-                        <span className="font-mono text-[11px] font-medium tracking-wider text-accent uppercase">
-                          0{idx + 1} · {proj.badge}
-                        </span>
-                        <h3 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
-                          {proj.name}
-                        </h3>
-                      </div>
-                    </div>
+        {/* ─── Tier 1: Iconic 3-Card Elevated Flagship Showcase (Center Hero Card Elevated) ─── */}
+        <div className="mt-14 grid grid-cols-1 items-center gap-6 lg:grid-cols-3 lg:gap-7">
+          {orderedFlagships.map((proj) => {
+            const isCenterHero = proj.slug === "nestapi";
+            return (
+              <article
+                key={proj.slug}
+                className={`obsidian-card group relative flex flex-col justify-between overflow-hidden rounded-3xl transition-all duration-300 ${
+                  isCenterHero
+                    ? "border-accent/40 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.6)] ring-1 ring-accent/25 sm:p-8 lg:-my-5 lg:min-h-[540px]"
+                    : "p-6 hover:border-line-hover sm:p-7 lg:min-h-[470px]"
+                }`}
+              >
+                {/* Warm Golden Top Spotlight on Center Hero Card */}
+                {isCenterHero && (
+                  <div
+                    aria-hidden="true"
+                    className="spotlight-gold pointer-events-none absolute inset-x-0 top-0 h-44"
+                  />
+                )}
+
+                <div className="relative z-10">
+                  {/* Top Badge + Logo */}
+                  <div className="flex items-center justify-between gap-3">
+                    <ProjectLogo
+                      slug={proj.slug}
+                      name={proj.name}
+                      logo={proj.logo}
+                      treatment={proj.logoTreatment}
+                      isWordmark={proj.logoIsWordmark}
+                      size={isCenterHero ? "md" : "sm"}
+                    />
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase ${
+                        isCenterHero
+                          ? "border-accent/50 bg-accent-soft text-accent"
+                          : "border-line bg-canvas text-ink-muted"
+                      }`}
+                    >
+                      {isCenterHero && <Sparkles size={10} />}
+                      {proj.badge}
+                    </span>
                   </div>
 
-                  <p className="mt-4 text-sm font-medium text-ink sm:text-base">
-                    {proj.outcomeHeadline}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-secondary">
-                    {proj.shortDesc}
-                  </p>
+                  {/* Title & Outcome Headline */}
+                  <div className="mt-6">
+                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-ink">
+                      {proj.name}
+                      {isCenterHero && (
+                        <span className="ml-2 align-middle font-mono text-xs font-semibold text-accent">
+                          v3.0.0
+                        </span>
+                      )}
+                    </h3>
+                    <p className="mt-1.5 text-sm font-medium text-ink">
+                      {proj.outcomeHeadline}
+                    </p>
+                    <p className="mt-2.5 text-[13px] leading-relaxed text-ink-secondary">
+                      {proj.shortDesc}
+                    </p>
+                  </div>
 
-                  {/* Metrics Strip */}
+                  {/* Metrics Row */}
                   {proj.metrics && (
-                    <div className="mt-5 grid grid-cols-3 gap-2.5">
+                    <div className="mt-5 grid grid-cols-3 gap-2">
                       {proj.metrics.map((m) => (
                         <div
                           key={m.label}
-                          className="rounded-xl border border-line bg-canvas px-3 py-2.5"
+                          className="rounded-xl border border-line bg-canvas/90 px-2.5 py-2.5 text-center"
                         >
-                          <div className="font-mono text-sm font-bold text-accent tabular-nums sm:text-base">
+                          <div className="font-mono text-sm font-bold text-accent tabular-nums">
                             {m.value}
                           </div>
-                          <div className="mt-0.5 font-mono text-[10px] leading-tight text-ink-muted">
+                          <div className="mt-0.5 font-mono text-[9.5px] leading-tight text-ink-muted">
                             {m.label}
                           </div>
                         </div>
@@ -116,47 +152,123 @@ export default function ProjectsSection() {
                   )}
                 </div>
 
-                <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+                {/* Tech Tags + Action Pills */}
+                <div className="relative z-10 mt-6 border-t border-line pt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {proj.techTags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
 
-                  <TransitionLink
-                    href={`/projects/${proj.slug}`}
-                    className="inline-flex shrink-0 items-center gap-2 font-mono text-xs font-semibold text-ink transition-colors group-hover:text-accent"
-                  >
-                    <span>Read Case Study</span>
-                    <ArrowRight
-                      size={14}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </TransitionLink>
-                </div>
-              </div>
+                  <div className="mt-5 flex flex-col gap-2.5">
+                    <TransitionLink
+                      href={`/projects/${proj.slug}`}
+                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all ${
+                        isCenterHero
+                          ? "bg-accent text-accent-fg shadow-[0_0_24px_rgba(250,204,21,0.22)] hover:bg-accent-hover"
+                          : "border border-line bg-canvas text-ink hover:border-accent/50 hover:text-accent"
+                      }`}
+                    >
+                      <span>
+                        {isCenterHero
+                          ? "Explore NestAPI v3.0.0"
+                          : "Read Case Study"}
+                      </span>
+                      <ArrowRight
+                        size={14}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </TransitionLink>
 
-              {/* Right Visual Artifact Column */}
-              <div>{renderFlagshipVisual(proj.slug)}</div>
-            </article>
-          ))}
+                    {isCenterHero && (
+                      <a
+                        href={proj.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface-elevated/70 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                      >
+                        <span>Docs &amp; PyPI Package</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Interactive Architecture Blueprints Inspector (Preserves All 3 Flagship Schematics) */}
+        <div className="obsidian-card mt-14 overflow-hidden rounded-3xl p-5 sm:p-7">
+          <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-mono text-[10.5px] font-semibold tracking-widest text-accent uppercase">
+                System Blueprints
+              </p>
+              <h3 className="mt-1 font-display text-lg font-bold text-ink">
+                Interactive Architecture Schematics
+              </h3>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Select flagship architecture schematic"
+              className="flex flex-wrap gap-1.5"
+            >
+              {(
+                [
+                  { id: "nestapi", label: "NestAPI v3.0.0" },
+                  { id: "autotaskx", label: "AutoTaskX ERP" },
+                  { id: "gitrabbit", label: "GitRabbit Agents" },
+                ] as const
+              ).map((tab) => {
+                const active = activeBlueprint === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveBlueprint(tab.id)}
+                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                      active
+                        ? "border-accent bg-accent text-accent-fg font-semibold"
+                        : "border-line bg-canvas text-ink-secondary hover:border-line-hover hover:text-ink"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="mt-5">
+            {activeBlueprint === "nestapi" && <NestAPISchematic />}
+            {activeBlueprint === "autotaskx" && <AutoTaskXSchematic />}
+            {activeBlueprint === "gitrabbit" && <GitRabbitSchematic />}
+          </div>
         </div>
 
         {/* ─── Tier 2: Production & Client Engineering ──────────────────────── */}
-        <div className="mt-16">
-          <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-center">
+        <div className="mt-20">
+          <div className="flex flex-col justify-between gap-5 border-b border-line pb-6 md:flex-row md:items-end">
             <div>
-              <h3 className="font-display text-lg font-semibold text-ink">
-                Production &amp; Client Platforms
+              <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
+                Commercial &amp; Client Delivery
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
+                Production Platforms &amp;{" "}
+                <span className="text-accent">Storefronts</span>
               </h3>
-              <p className="mt-0.5 text-xs text-ink-muted">
-                Commercial marketplaces, AI pipelines, and collaborative
-                storefront engineering.
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                High-traffic marketplaces, containerized LLM pipelines, and
+                collaborative luxury storefront engineering.
               </p>
             </div>
 
@@ -175,7 +287,7 @@ export default function ProjectsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`cursor-pointer rounded-lg border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
                       isActive
                         ? "border-accent bg-accent-soft font-semibold text-accent"
                         : "border-line bg-surface text-ink-secondary hover:border-line-hover hover:text-ink"
@@ -188,12 +300,12 @@ export default function ProjectsSection() {
             </div>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
             {filteredProduction.map((proj) => (
               <TransitionLink
                 key={proj.slug}
                 href={`/projects/${proj.slug}`}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-hover hover:bg-surface-elevated"
+                className="obsidian-card group flex h-full flex-col justify-between rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-hover"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -206,18 +318,19 @@ export default function ProjectsSection() {
                       size="md"
                     />
                     <span
-                      className={`shrink-0 rounded-sm border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
+                      className={`shrink-0 rounded-full border px-3 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         proj.isContribution
                           ? "border-accent/35 bg-accent-soft text-accent"
                           : "border-line bg-canvas text-ink-secondary"
                       }`}
                     >
-                      {proj.badge || (proj.isContribution ? "Contributor" : "Core System")}
+                      {proj.badge ||
+                        (proj.isContribution ? "Contributor" : "Core System")}
                     </span>
                   </div>
 
                   <div className="mt-5">
-                    <h4 className="font-display text-lg font-bold text-ink">
+                    <h4 className="font-display text-xl font-bold text-ink">
                       {proj.name}
                     </h4>
                     <p className="mt-0.5 text-xs font-medium text-ink-muted">
@@ -234,7 +347,7 @@ export default function ProjectsSection() {
                   <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-accent">
                     <span>{proj.meta}</span>
                     {proj.video && (
-                      <span className="inline-flex items-center gap-1 rounded-md border border-line bg-canvas px-2 py-0.5 text-[10px] text-ink-secondary">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[10px] text-ink-secondary">
                         <Play size={10} />
                         Video Demo
                       </span>
@@ -246,14 +359,14 @@ export default function ProjectsSection() {
                       {proj.techTags.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                          className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
 
-                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium text-ink-secondary transition-colors group-hover:text-accent">
+                    <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-ink-secondary transition-colors group-hover:text-accent">
                       <span>Details</span>
                       <ArrowUpRight size={14} />
                     </span>
@@ -267,7 +380,7 @@ export default function ProjectsSection() {
         {/* ─── Tier 3: Productized UI & Engineering Archive ────────────────── */}
         <div className="mt-14">
           <div className="mb-4 flex items-baseline justify-between gap-4">
-            <h3 className="font-display text-base font-semibold text-ink">
+            <h3 className="font-display text-lg font-bold text-ink">
               Additional Platforms &amp; Productized UI
             </h3>
             <span className="font-mono text-[11px] text-ink-muted">
@@ -275,12 +388,12 @@ export default function ProjectsSection() {
             </span>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-line bg-surface divide-y divide-line">
+          <div className="obsidian-card overflow-hidden rounded-2xl divide-y divide-line">
             {ARCHIVE_PROJECTS.map((proj) => (
               <TransitionLink
                 key={proj.slug}
                 href={`/projects/${proj.slug}`}
-                className="group flex flex-col gap-4 px-5 py-4 transition-colors hover:bg-surface-elevated sm:flex-row sm:items-center sm:justify-between"
+                className="group flex flex-col gap-4 px-5 py-4 transition-colors hover:bg-surface-elevated/70 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex min-w-0 items-center gap-4">
                   <ProjectLogo
@@ -293,10 +406,10 @@ export default function ProjectsSection() {
                   />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display text-sm font-semibold text-ink">
+                      <span className="font-display text-sm font-bold text-ink">
                         {proj.name}
                       </span>
-                      <span className="rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[10px] text-ink-muted">
+                      <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
                         {proj.badge}
                       </span>
                     </div>
@@ -311,13 +424,13 @@ export default function ProjectsSection() {
                     {proj.techTags.slice(0, 3).map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted"
                       >
                         {t}
                       </span>
                     ))}
                   </div>
-                  <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-ink-secondary transition-colors group-hover:text-accent">
+                  <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-secondary transition-colors group-hover:text-accent">
                     <span>Case Study</span>
                     <ArrowUpRight size={14} />
                   </span>
@@ -327,6 +440,8 @@ export default function ProjectsSection() {
           </div>
         </div>
       </div>
+
+      <FlowConnector direction="left-to-right" />
     </section>
   );
 }

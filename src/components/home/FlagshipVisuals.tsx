@@ -31,13 +31,13 @@ export function AutoTaskXSchematic() {
   ];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-canvas p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+      <div className="mb-3.5 flex items-center justify-between border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           serving-topology.arch
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-sm bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-medium text-emerald">
-          <span className="h-1.5 w-1.5 rounded-xs bg-emerald" />
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
           PROD · SUB-25MS
         </span>
       </div>
@@ -46,7 +46,7 @@ export function AutoTaskXSchematic() {
         {layers.map((layer, idx) => (
           <React.Fragment key={layer.tier}>
             <div
-              className={`flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 ${
+              className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 ${
                 layer.accent
                   ? "border-accent/40 bg-accent-soft"
                   : "border-line bg-surface"
@@ -64,7 +64,7 @@ export function AutoTaskXSchematic() {
                 </div>
               </div>
               <span
-                className={`shrink-0 rounded-md border px-2 py-0.5 font-mono text-[10px] font-medium ${
+                className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
                   layer.accent
                     ? "border-accent/40 text-accent"
                     : "border-line text-ink-muted"
@@ -94,18 +94,17 @@ export function GitRabbitSchematic() {
   ];
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-canvas p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+      <div className="mb-3.5 flex items-center justify-between border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           multi-agent-pipeline.graph
         </span>
-        <span className="rounded-sm border border-line bg-surface px-2 py-0.5 font-mono text-[10px] text-accent">
+        <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
           2,000+ USERS TESTED
         </span>
       </div>
 
-      {/* Contrast strip */}
-      <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg border border-line bg-surface p-2.5 text-center">
+      <div className="mb-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-xl border border-line bg-surface p-3 text-center">
         <div>
           <div className="font-mono text-[10px] text-ink-muted">TRADITIONAL</div>
           <div className="text-[11px] font-medium text-ink-secondary line-through">
@@ -121,12 +120,11 @@ export function GitRabbitSchematic() {
         </div>
       </div>
 
-      {/* Orchestration steps */}
       <div className="flex flex-col gap-2">
         {agents.map((agent, i) => (
           <div
             key={agent.name}
-            className="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3 py-2"
+            className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3.5 py-2"
           >
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="font-mono text-[10px] text-ink-muted">
@@ -141,14 +139,14 @@ export function GitRabbitSchematic() {
                 </div>
               </div>
             </div>
-            <span className="shrink-0 rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[10px] text-ink-secondary">
+            <span className="shrink-0 rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">
               {agent.status}
             </span>
           </div>
         ))}
       </div>
 
-      <div className="mt-3 flex items-center justify-between rounded-lg border border-accent/30 bg-accent-soft px-3 py-2 font-mono text-[10.5px] text-accent">
+      <div className="mt-3 flex items-center justify-between rounded-xl border border-accent/30 bg-accent-soft px-3.5 py-2 font-mono text-[10.5px] text-accent">
         <span className="flex items-center gap-1.5 font-medium">
           <ShieldCheck size={13} />
           Zero-Noise Policy Filter
@@ -161,57 +159,62 @@ export function GitRabbitSchematic() {
 
 export function NestAPISchematic() {
   return (
-    <div className="flex h-full flex-col justify-between rounded-xl border border-line bg-canvas p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+    <div className="flex h-full flex-col justify-between rounded-2xl border border-line bg-canvas p-5">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
         <span className="font-mono text-[11px] font-medium text-ink-muted">
-          $ pip install nestapi-framework
+          $ pip install &quot;nestapi-framework[all]&quot;
         </span>
-        <span className="inline-flex items-center gap-1 rounded-sm bg-emerald-soft px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald">
+        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
           <CheckCircle2 size={11} />
-          114/114 TESTS
+          v3.0.0 · PYPI
         </span>
       </div>
 
-      <pre className="overflow-x-auto rounded-lg border border-line bg-surface p-3.5 font-mono text-[11.5px] leading-relaxed text-ink-secondary">
+      <pre className="overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-[11.5px] leading-relaxed text-ink-secondary">
         <code>
-          <span className="text-ink-muted"># Modular DI + Guards on FastAPI</span>
-          {"\n"}
-          <span className="text-accent">@Module</span>(providers=[UsersService])
+          <span className="text-ink-muted">
+            # NestAPI v3.0.0 — AOT O(1) DI + @App + Prisma SAVEPOINTs
+          </span>
           {"\n"}
           <span className="text-accent">@Controller</span>(
-          <span className="text-emerald">&quot;/users&quot;</span>){"\n"}
+          <span className="text-emerald">&quot;/notes&quot;</span>, version=
+          <span className="text-emerald">&quot;1&quot;</span>){"\n"}
+          <span className="text-accent">@UseGuards</span>(JwtAuthGuard){"\n"}
           <span className="text-ink">class</span>{" "}
-          <span className="text-ink font-semibold">UsersController</span>:{"\n"}
+          <span className="font-semibold text-ink">NotesController</span>:{"\n"}
           {"  "}
-          <span className="text-ink">def</span> __init__(self, svc: UsersService):
+          <span className="text-ink">def</span> __init__(self, notes: NotesService):
           {"\n"}
-          {"    "}self.svc = svc{"  "}
-          <span className="text-ink-muted"># Scoped DI</span>
+          {"    "}self._notes = notes{"  "}
+          <span className="text-ink-muted"># Boot-time AOT plan</span>
           {"\n\n"}
           {"  "}
-          <span className="text-accent">@UseGuards</span>(JwtAuthGuard){"\n"}
+          <span className="text-accent">@Post</span>(
+          <span className="text-emerald">&quot;/&quot;</span>, status_code=201)
+          {"\n"}
           {"  "}
-          <span className="text-accent">@Get</span>(
-          <span className="text-emerald">&quot;/me&quot;</span>){"\n"}
+          <span className="text-accent">@Transactional</span>(propagation=Propagation.NESTED)
+          {"\n"}
           {"  "}
-          <span className="text-ink">async def</span> profile(self, dto: UserDTO):
+          <span className="text-ink">async def</span> create(self, dto: CreateNoteDTO, user: CurrentUser):
           {"\n"}
           {"    "}
-          <span className="text-ink">return await</span> self.svc.find_one(dto.id)
+          <span className="text-ink">return await</span> self._notes.create(dto, user[
+          <span className="text-emerald">&quot;sub&quot;</span>])
         </code>
       </pre>
 
       <div className="mt-3 grid grid-cols-3 gap-2">
         {[
-          { label: "DI Scopes", val: "3 Tiers" },
-          { label: "Type Safety", val: "39 Files" },
-          { label: "CLI", val: "Typer" },
+          { label: "DI Hot Path", val: "O(1) AOT" },
+          { label: "Middleware", val: "Pure-ASGI" },
+          { label: "Data Studio", val: "/admin" },
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-lg border border-line bg-surface px-2.5 py-2 text-center"
+            className="rounded-xl border border-line bg-surface px-2.5 py-2 text-center"
           >
-            <div className="font-mono text-xs font-semibold text-ink">
+            <div className="font-mono text-xs font-semibold text-accent">
               {stat.val}
             </div>
             <div className="font-mono text-[10px] text-ink-muted">

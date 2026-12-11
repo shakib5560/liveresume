@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/home/HeroSection";
+import ExperienceSection from "@/components/home/ExperienceSection";
 import CapabilitiesSection from "@/components/home/CapabilitiesSection";
 import ProjectsSection from "@/components/home/ProjectsSection";
-import ExperienceSection from "@/components/home/ExperienceSection";
 import CredentialsSection from "@/components/home/CredentialsSection";
 import ContactFooter from "@/components/home/ContactFooter";
 
@@ -12,9 +12,9 @@ export default function HomePage() {
       <Navbar />
       <main>
         <HeroSection />
+        <ExperienceSection />
         <CapabilitiesSection />
         <ProjectsSection />
-        <ExperienceSection />
         <CredentialsSection />
         <ContactFooter />
       </main>

@@ -24,7 +24,7 @@ interface CaseStudyShellProps {
 
 export function CaseStudySectionLabel({ label }: { label: string }) {
   return (
-    <p className="mb-3 font-mono text-xs font-semibold tracking-widest text-accent uppercase">
+    <p className="mb-3 font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
       {label}
     </p>
   );
@@ -45,7 +45,7 @@ export default function CaseStudyShell({
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
         >
           <Lock size={14} className="text-accent" />
           <span>Private Repository · Request Access</span>
@@ -59,7 +59,7 @@ export default function CaseStudyShell({
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
         >
           <GitBranch size={14} className="text-ink-muted" />
           <span>Source Repository</span>
@@ -75,7 +75,7 @@ export default function CaseStudyShell({
             href={project.github.frontend}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
           >
             <GitBranch size={14} className="text-ink-muted" />
             <span>Frontend Repo</span>
@@ -87,7 +87,7 @@ export default function CaseStudyShell({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
             >
               <Lock size={14} className="text-accent" />
               <span>Backend Repo (Private · Request Access)</span>
@@ -97,7 +97,7 @@ export default function CaseStudyShell({
               href={project.github.backend}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
             >
               <GitBranch size={14} className="text-ink-muted" />
               <span>Backend Repo</span>
@@ -113,13 +113,13 @@ export default function CaseStudyShell({
       <Navbar />
 
       <header className="hero-ambient border-b border-line">
-        <div className="mx-auto max-w-[1120px] px-5 pt-10 pb-12 sm:px-8 md:pt-14 md:pb-16">
+        <div className="mx-auto max-w-[1160px] px-5 pt-10 pb-14 sm:px-8 md:pt-14 md:pb-18">
           {/* Breadcrumb */}
           <TransitionLink
             href="/#work"
-            className="inline-flex items-center gap-2 font-mono text-xs font-medium text-ink-muted transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:border-accent/50 hover:text-accent"
           >
-            <ArrowLeft size={14} />
+            <ArrowLeft size={13} />
             <span>Back to Selected Work</span>
           </TransitionLink>
 
@@ -127,7 +127,7 @@ export default function CaseStudyShell({
           <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-sm border border-accent/40 bg-accent-soft px-3 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span className="rounded-full border border-accent/40 bg-accent-soft px-3.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
                   {project.badge || project.category}
                 </span>
                 <span className="font-mono text-xs text-ink-muted">
@@ -135,7 +135,7 @@ export default function CaseStudyShell({
                 </span>
               </div>
 
-              <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+              <h1 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-5xl">
                 {project.name}
               </h1>
               <p className="mt-2 font-display text-base font-medium text-ink-secondary sm:text-lg">
@@ -162,7 +162,7 @@ export default function CaseStudyShell({
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="rounded-xl border border-line bg-surface px-4 py-3"
+                  className="obsidian-card rounded-2xl px-4 py-3.5"
                 >
                   <div className="font-mono text-lg font-bold text-accent tabular-nums">
                     {m.value}
@@ -178,7 +178,7 @@ export default function CaseStudyShell({
             {project.techTags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-line bg-surface px-2.5 py-1 font-mono text-xs text-ink-secondary"
+                className="rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-ink-secondary"
               >
                 {tag}
               </span>
@@ -186,12 +186,12 @@ export default function CaseStudyShell({
           </div>
 
           {/* Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-xs font-semibold text-accent-fg transition-opacity hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-xs font-bold text-accent-fg shadow-[0_0_24px_rgba(250,204,21,0.2)] transition-all hover:bg-accent-hover"
             >
               <span>{project.liveLabel || "Live Deployment"}</span>
               <ArrowUpRight size={14} />
@@ -200,7 +200,7 @@ export default function CaseStudyShell({
             {renderRepoActions()}
 
             {project.codeCanyonStatus && !project.codeCanyonUrl && (
-              <span className="inline-flex min-h-[44px] items-center rounded-xl border border-line bg-surface px-4 py-2.5 font-mono text-xs text-ink-muted">
+              <span className="inline-flex min-h-[44px] items-center rounded-full border border-line bg-surface px-4 py-2.5 font-mono text-xs text-ink-muted">
                 {project.codeCanyonStatus}
               </span>
             )}
@@ -214,14 +214,14 @@ export default function CaseStudyShell({
       <main>{children}</main>
 
       {/* Next Case Study Navigation */}
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-[1120px] px-5 py-12 sm:px-8">
+      <section className="border-t border-line bg-surface/50">
+        <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
           <p className="font-mono text-[11px] font-semibold tracking-widest text-ink-muted uppercase">
             Next Case Study
           </p>
           <TransitionLink
             href={`/projects/${nextProject.slug}`}
-            className="group mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-canvas p-6 transition-colors hover:border-line-hover sm:flex-row sm:items-center"
+            className="obsidian-card group mt-4 flex flex-col justify-between gap-4 rounded-2xl p-6 transition-colors hover:border-line-hover sm:flex-row sm:items-center"
           >
             <div className="flex items-center gap-4">
               <ProjectLogo
@@ -253,7 +253,7 @@ export default function CaseStudyShell({
       </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-8">
+        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-3 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:px-8">
           <span className="font-mono">© 2026 {SITE_CONFIG.name}</span>
           <span className="font-mono">Built with Next.js &amp; TypeScript</span>
         </div>

@@ -2,11 +2,11 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Briefcase, ChevronDown } from "lucide-react";
+import { FlowConnector } from "@/components/SignatureMark";
 import { EXPERIENCE_DATA } from "@/data/experience";
 
 export default function ExperienceSection() {
-  // Primary role's challenge deep-dive can be toggled independently; impact & responsibilities for current role are always visible.
   const [expandedChallenges, setExpandedChallenges] = useState<
     Record<string, boolean>
   >({
@@ -18,101 +18,125 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="scroll-mt-16 border-b border-line">
-      <div className="mx-auto max-w-[1120px] px-5 py-16 sm:px-8 md:py-24">
-        <div>
-          <p className="font-mono text-xs font-medium tracking-widest text-accent uppercase">
-            Experience
+    <section id="experience" className="relative scroll-mt-24 overflow-hidden">
+      <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 md:py-24">
+        {/* Centered Editorial Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
+            Production Track Record
           </p>
-          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            Impact-First Engineering Timeline
+          <h2 className="mt-3 font-display text-3xl leading-[1.12] font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">
+            Proven across <span className="text-accent">high-traffic</span>{" "}
+            backend teams &amp; production systems
           </h2>
-        </div>
+          <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+            Impact-first engineering timeline — from scaling 200K+ daily API
+            requests and cutting p95 latency by 79% to shipping international
+            e-commerce backends.
+          </p>
+        </motion.div>
 
-        {/* Vertical Timeline */}
-        <div className="relative mt-10 flex flex-col gap-10 border-l border-line pl-6 sm:pl-8">
-          {EXPERIENCE_DATA.map((exp) => {
+        {/* 3-Column Editorial Card Grid */}
+        <div className="relative mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+          {EXPERIENCE_DATA.map((exp, index) => {
             const isChallengesOpen = Boolean(expandedChallenges[exp.id]);
             return (
-              <article
+              <motion.article
                 key={exp.id}
-                className="relative rounded-2xl border border-line bg-surface p-6 sm:p-7"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{
+                  duration: 0.4,
+                  delay: index * 0.06,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className={`obsidian-card relative flex flex-col justify-between overflow-hidden rounded-2xl p-6 transition-colors hover:border-line-hover ${
+                  exp.isCurrent ? "ring-1 ring-accent/30" : ""
+                }`}
               >
-                {/* Timeline Dot */}
-                <span
-                  aria-hidden="true"
-                  className={`absolute -left-[31px] top-8 flex h-3.5 w-3.5 items-center justify-center rounded-sm border sm:-left-[39px] ${
-                    exp.isCurrent
-                      ? "border-accent bg-accent"
-                      : "border-line-hover bg-canvas"
-                  }`}
-                />
+                {exp.isCurrent && (
+                  <div
+                    aria-hidden="true"
+                    className="spotlight-gold pointer-events-none absolute inset-x-0 top-0 h-24"
+                  />
+                )}
 
-                {/* Role Header */}
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2.5">
-                      <h3 className="font-display text-lg font-bold text-ink sm:text-xl">
-                        {exp.company}
-                      </h3>
-                      <span
-                        className={`rounded-sm border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase ${
-                          exp.isCurrent
-                            ? "border-emerald/40 bg-emerald-soft text-emerald"
-                            : "border-line bg-canvas text-ink-muted"
-                        }`}
+                <div className="relative z-10">
+                  {/* Top Row: Company + Type Badge */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="font-display text-lg font-bold tracking-tight text-ink">
+                          {exp.company}
+                        </h3>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                            exp.isCurrent
+                              ? "border-emerald/40 bg-emerald-soft text-emerald"
+                              : "border-line bg-canvas text-ink-muted"
+                          }`}
+                        >
+                          {exp.type}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs font-semibold text-accent">
+                        {exp.role}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Period & Location */}
+                  <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-ink-muted">
+                    <span>{exp.period}</span>
+                    <span>·</span>
+                    <span>{exp.location}</span>
+                  </div>
+
+                  {/* Upfront Impact Metrics Grid */}
+                  <div className="mt-5 grid grid-cols-2 gap-2">
+                    {exp.impact.map((item) => (
+                      <div
+                        key={item.label}
+                        className="rounded-xl border border-line bg-canvas/90 px-3 py-2.5"
                       >
-                        {exp.type}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm font-medium text-accent">
-                      {exp.role}
-                    </p>
+                        <div className="font-mono text-sm font-bold text-ink tabular-nums">
+                          {item.metric}
+                        </div>
+                        <div className="mt-0.5 text-[10.5px] leading-tight text-ink-muted">
+                          {item.label}
+                        </div>
+                      </div>
+                    ))}
                   </div>
 
-                  <div className="font-mono text-xs text-ink-muted sm:text-right">
-                    <div>{exp.period}</div>
-                    <div className="mt-0.5">{exp.location}</div>
-                  </div>
+                  {/* Responsibilities List */}
+                  <ul className="mt-5 flex flex-col gap-2.5 text-[13px] leading-relaxed text-ink-secondary">
+                    {exp.responsibilities.map((r, ri) => (
+                      <li key={ri} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                        />
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Upfront Impact Metrics */}
-                <div className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-                  {exp.impact.map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-xl border border-line bg-canvas px-3.5 py-2.5"
-                    >
-                      <div className="font-mono text-base font-bold text-ink tabular-nums">
-                        {item.metric}
-                      </div>
-                      <div className="mt-0.5 text-[11px] text-ink-muted">
-                        {item.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Responsibilities (Always Visible for Current Role, Concise List for Others) */}
-                <ul className="mt-5 flex flex-col gap-2.5 text-sm leading-relaxed text-ink-secondary">
-                  {exp.responsibilities.map((r, ri) => (
-                    <li key={ri} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-xs bg-accent"
-                      />
-                      <span>{r}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Tech Stack & Challenge Drawer Toggle */}
-                <div className="mt-6 flex flex-col justify-between gap-4 border-t border-line pt-4 sm:flex-row sm:items-center">
+                {/* Tech Stack & Expandable Challenges Footer */}
+                <div className="relative z-10 mt-6 border-t border-line pt-4">
                   <div className="flex flex-wrap gap-1.5">
                     {exp.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                       >
                         {t}
                       </span>
@@ -123,7 +147,7 @@ export default function ExperienceSection() {
                     type="button"
                     onClick={() => toggleChallenges(exp.id)}
                     aria-expanded={isChallengesOpen}
-                    className="inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2 self-start rounded-lg border border-line bg-canvas px-3.5 py-1.5 font-mono text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink sm:self-auto"
+                    className="mt-4 flex min-h-[38px] w-full cursor-pointer items-center justify-between rounded-full border border-line bg-canvas px-4 py-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
                   >
                     <span>
                       {isChallengesOpen
@@ -133,65 +157,76 @@ export default function ExperienceSection() {
                     <ChevronDown
                       size={14}
                       className={`transition-transform duration-200 ${
-                        isChallengesOpen ? "rotate-180" : ""
+                        isChallengesOpen ? "rotate-180 text-accent" : ""
                       }`}
                     />
                   </button>
-                </div>
 
-                {/* Expandable Technical Challenges & Key Learnings */}
-                <AnimatePresence initial={false}>
-                  {isChallengesOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-5 grid grid-cols-1 gap-4 border-t border-line pt-5 md:grid-cols-2">
-                        {exp.challenges.map((ch) => (
-                          <div
-                            key={ch.title}
-                            className="rounded-xl border border-line bg-canvas p-4"
-                          >
-                            <h4 className="font-display text-sm font-semibold text-ink">
-                              {ch.title}
-                            </h4>
-                            <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                              <span className="font-mono font-medium text-ink-muted">
-                                Problem:{" "}
-                              </span>
-                              {ch.problem}
-                            </p>
-                            <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                              <span className="font-mono font-medium text-accent">
-                                Solution:{" "}
-                              </span>
-                              {ch.solution}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-4 rounded-xl border border-line bg-canvas p-4">
-                        <p className="font-mono text-[11px] font-semibold tracking-wider text-ink-muted uppercase">
-                          Key Engineering Learnings
-                        </p>
-                        <ul className="mt-2 flex flex-col gap-1.5 text-xs leading-relaxed text-ink-secondary">
-                          {exp.keyLearnings.map((learning) => (
-                            <li key={learning}>• {learning}</li>
+                  <AnimatePresence initial={false}>
+                    {isChallengesOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4">
+                          {exp.challenges.map((ch) => (
+                            <div
+                              key={ch.title}
+                              className="rounded-xl border border-line bg-canvas p-3.5"
+                            >
+                              <h4 className="font-display text-xs font-semibold text-ink">
+                                {ch.title}
+                              </h4>
+                              <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-secondary">
+                                <span className="font-mono font-semibold text-ink-muted">
+                                  Problem:{" "}
+                                </span>
+                                {ch.problem}
+                              </p>
+                              <p className="mt-1.5 text-[11.5px] leading-relaxed text-ink-secondary">
+                                <span className="font-mono font-semibold text-accent">
+                                  Solution:{" "}
+                                </span>
+                                {ch.solution}
+                              </p>
+                            </div>
                           ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </article>
+
+                          <div className="rounded-xl border border-line bg-canvas p-3.5">
+                            <p className="font-mono text-[10px] font-semibold tracking-wider text-ink-muted uppercase">
+                              Key Engineering Learnings
+                            </p>
+                            <ul className="mt-2 flex flex-col gap-1.5 text-[11.5px] leading-relaxed text-ink-secondary">
+                              {exp.keyLearnings.map((learning) => (
+                                <li key={learning}>• {learning}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </motion.article>
             );
           })}
         </div>
+
+        {/* Bottom Summary Pill (Mirrors Reference Section 3 Footer Pill) */}
+        <div className="mt-10 flex justify-center">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[11.5px] text-ink-secondary">
+            <Briefcase size={13} className="text-accent" />
+            <span>
+              3+ Years Production Engineering · Promoted L1 → L2 at RajTech BD
+            </span>
+          </div>
+        </div>
       </div>
+
+      <FlowConnector direction="right-to-left" />
     </section>
   );
 }
