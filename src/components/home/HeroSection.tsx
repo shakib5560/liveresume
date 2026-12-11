@@ -27,8 +27,8 @@ export default function HeroSection() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="mx-auto flex max-w-3xl flex-col items-center text-center"
         >
-          {/* Availability & Trust Pill */}
-          <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/90 px-4 py-1.5 backdrop-blur-md">
+          {/* Availability & Trust Badge */}
+          <div className="mb-6 inline-flex items-center gap-2.5 rounded-[2px] border border-line bg-surface/90 px-4 py-1.5 backdrop-blur-md">
             <span className="relative flex h-2 w-2 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
@@ -54,11 +54,11 @@ export default function HeroSection() {
             systems, and production multi-agent orchestration.
           </p>
 
-          {/* Dual Pill CTA Row */}
+          {/* Dual CTA Row */}
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#work"
-              className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-accent-fg shadow-[0_0_28px_rgba(250,204,21,0.22)] transition-all hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-[2px] bg-accent px-6 py-2.5 text-sm font-bold text-accent-fg shadow-[0_0_28px_rgba(250,204,21,0.22)] transition-all hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Explore Flagship Work</span>
               <ArrowDown size={15} />
@@ -67,7 +67,7 @@ export default function HeroSection() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-line bg-surface/90 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-[2px] border border-line bg-surface/90 px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               {copied ? (
                 <>
@@ -86,7 +86,7 @@ export default function HeroSection() {
               href={SITE_CONFIG.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-[2px] px-4 py-2.5 text-sm font-medium text-ink-secondary transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Resume PDF</span>
               <ArrowUpRight size={15} />
@@ -140,10 +140,16 @@ export default function HeroSection() {
               </p>
             </div>
 
-            {/* Center Portrait Frame */}
+            {/* Center Portrait Frame with Architectural Corner Ticks */}
             <div className="relative z-10 w-full max-w-[360px] sm:max-w-[390px]">
-              <div className="relative overflow-hidden rounded-[28px] border border-white/[0.1] bg-surface p-2 shadow-[0_24px_80px_rgba(0,0,0,0.65)] light:border-line light:shadow-xl">
-                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[22px] bg-surface-elevated">
+              <div className="relative overflow-hidden rounded-[2px] border border-white/[0.1] bg-surface p-2 shadow-[0_24px_80px_rgba(0,0,0,0.65)] light:border-line light:shadow-xl">
+                {/* Precision corner registration ticks */}
+                <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-3 border-t border-l border-accent/60" />
+                <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 z-20 h-3 w-3 border-t border-r border-accent/60" />
+                <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-accent/60" />
+                <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-3 border-r border-b border-accent/60" />
+
+                <div className="relative aspect-[4/4.6] w-full overflow-hidden rounded-[1px] bg-surface-elevated">
                   <Image
                     src="/profile1.png"
                     alt="Shamiul Shakib — Software Engineer"

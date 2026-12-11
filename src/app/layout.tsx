@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import BackgroundArt from "@/components/BackgroundArt";
 import TransitionProvider from "@/components/TransitionProvider";
 import { SITE_CONFIG } from "@/data/site";
 
@@ -72,7 +73,10 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen bg-canvas font-sans text-ink antialiased">
-        <TransitionProvider>{children}</TransitionProvider>
+        <BackgroundArt />
+        <div className="relative z-10">
+          <TransitionProvider>{children}</TransitionProvider>
+        </div>
       </body>
     </html>
   );

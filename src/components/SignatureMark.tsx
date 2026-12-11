@@ -43,7 +43,7 @@ export function SignatureMark({ className = "h-12 w-48" }: SignatureMarkProps) {
 }
 
 /**
- * Subtle dashed architectural connector line weaving between editorial sections.
+ * Animated kinetic architectural connector line weaving between editorial sections.
  */
 export function FlowConnector({
   direction = "left-to-right",
@@ -52,33 +52,42 @@ export function FlowConnector({
   direction?: "left-to-right" | "right-to-left";
   className?: string;
 }) {
+  const pathD =
+    direction === "left-to-right"
+      ? "M40 8 C 220 8, 250 66, 400 66 C 550 66, 580 14, 760 14"
+      : "M760 8 C 580 8, 550 66, 400 66 C 250 66, 220 14, 40 14";
+
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none mx-auto flex max-w-[1160px] justify-center overflow-hidden ${className}`}
     >
       <svg
-        viewBox="0 0 800 72"
+        viewBox="0 0 800 76"
         fill="none"
-        className="h-14 w-full max-w-[680px] text-ink-muted/25"
+        className="h-16 w-full max-w-[740px] text-ink-muted/25"
         preserveAspectRatio="none"
       >
         <path
-          d={
-            direction === "left-to-right"
-              ? "M80 6 C 240 6, 260 66, 400 66 C 540 66, 560 14, 720 14"
-              : "M720 6 C 560 6, 540 66, 400 66 C 260 66, 240 14, 80 14"
-          }
+          d={pathD}
           stroke="currentColor"
-          strokeWidth="1.25"
-          strokeDasharray="4 6"
+          strokeWidth="1.15"
+          strokeDasharray="3 6"
+        />
+        <path
+          d={pathD}
+          stroke="var(--accent)"
+          strokeOpacity="0.65"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          className="art-connector-beam"
         />
         <circle
           cx="400"
           cy="66"
-          r="3"
+          r="2.5"
           fill="var(--accent)"
-          fillOpacity="0.7"
+          className="art-node-pulse"
         />
       </svg>
     </div>

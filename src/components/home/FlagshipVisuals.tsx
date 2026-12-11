@@ -36,7 +36,7 @@ export function AutoTaskXSchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           serving-topology.arch
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
+        <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald" />
           PROD · SUB-25MS
         </span>
@@ -64,7 +64,7 @@ export function AutoTaskXSchematic() {
                 </div>
               </div>
               <span
-                className={`shrink-0 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
+                className={`shrink-0 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-medium ${
                   layer.accent
                     ? "border-accent/40 text-accent"
                     : "border-line text-ink-muted"
@@ -99,7 +99,7 @@ export function GitRabbitSchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           multi-agent-pipeline.graph
         </span>
-        <span className="rounded-full border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
+        <span className="rounded-[2px] border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-accent">
           2,000+ USERS TESTED
         </span>
       </div>
@@ -139,7 +139,7 @@ export function GitRabbitSchematic() {
                 </div>
               </div>
             </div>
-            <span className="shrink-0 rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">
+            <span className="shrink-0 rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-secondary">
               {agent.status}
             </span>
           </div>
@@ -164,7 +164,7 @@ export function NestAPISchematic() {
         <span className="font-mono text-[11px] font-medium text-ink-muted">
           $ pip install &quot;nestapi-framework[all]&quot;
         </span>
-        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
+        <span className="inline-flex items-center gap-1 rounded-[2px] bg-emerald-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald">
           <CheckCircle2 size={11} />
           v3.0.0 · PYPI
         </span>

@@ -34,18 +34,20 @@ export default function Navbar() {
               </strong>{" "}
               is now live on PyPI — AOT O(1) DI, Pure-ASGI &amp; Prisma Suite.
             </span>
-            <TransitionLink
-              href="/projects/nestapi"
+            <a
+              href="https://pypi.org/project/nestapi-framework/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex shrink-0 items-center gap-0.5 font-medium text-ink underline decoration-accent/60 underline-offset-4 transition-colors hover:text-accent"
             >
               <span>Release Notes</span>
               <ArrowUpRight size={12} />
-            </TransitionLink>
+            </a>
             <button
               type="button"
               onClick={() => setShowBanner(false)}
               aria-label="Dismiss announcement"
-              className="ml-2 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-elevated hover:text-ink"
+              className="ml-2 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:bg-surface-elevated hover:text-ink"
             >
               <X size={12} />
             </button>
@@ -59,9 +61,9 @@ export default function Navbar() {
           {/* Brand Anchor */}
           <TransitionLink
             href="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="flex shrink-0 items-center gap-2.5 rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full border border-accent/40 bg-accent-soft font-display text-xs font-extrabold tracking-tight text-ink">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-accent/40 bg-accent-soft font-display text-xs font-extrabold tracking-tight text-ink">
               S<span className="text-accent">S</span>
             </span>
             <span className="hidden font-display text-sm font-bold tracking-tight text-ink sm:inline">
@@ -85,13 +87,13 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Right Pill Actions */}
+          {/* Right Action Controls */}
           <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={openCommandPalette}
               aria-label="Open quick navigation menu"
-              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:bg-surface-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
+              className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-[2px] border border-line bg-surface px-3.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:bg-surface-elevated hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:inline-flex"
             >
               <Command size={12} />
               <span>K</span>
@@ -101,7 +103,7 @@ export default function Navbar() {
               href={SITE_CONFIG.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-4 text-xs font-semibold text-ink transition-all hover:border-accent/60 hover:bg-surface-elevated hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-line bg-surface px-4 text-xs font-semibold text-ink transition-all hover:border-accent/60 hover:bg-surface-elevated hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <span>Resume</span>
               <ArrowUpRight size={13} />
@@ -114,7 +116,7 @@ export default function Navbar() {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle mobile menu"
               aria-expanded={mobileOpen}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-line bg-surface text-ink-secondary transition-colors hover:border-line-hover hover:text-ink md:hidden"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] border border-line bg-surface text-ink-secondary transition-colors hover:border-line-hover hover:text-ink md:hidden"
             >
               {mobileOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
@@ -137,7 +139,7 @@ export default function Navbar() {
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[44px] items-center justify-between rounded-xl px-3.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-elevated hover:text-ink"
+                    className="flex min-h-[44px] items-center justify-between rounded-[2px] px-3.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-surface-elevated hover:text-ink"
                   >
                     <span>{link.label}</span>
                     <ArrowUpRight size={14} className="text-ink-muted" />
@@ -149,7 +151,7 @@ export default function Navbar() {
                     setMobileOpen(false);
                     openCommandPalette();
                   }}
-                  className="mt-1.5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-full border border-line bg-canvas px-4 font-mono text-xs text-ink-secondary"
+                  className="mt-1.5 flex min-h-[44px] cursor-pointer items-center justify-between rounded-[2px] border border-line bg-canvas px-4 font-mono text-xs text-ink-secondary"
                 >
                   <span>Quick Search / Jump</span>
                   <span>⌘K</span>

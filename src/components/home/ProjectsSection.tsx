@@ -83,12 +83,18 @@ export default function ProjectsSection() {
                     : "p-6 hover:border-line-hover sm:p-7 lg:min-h-[470px]"
                 }`}
               >
-                {/* Warm Golden Top Spotlight on Center Hero Card */}
+                {/* Warm Golden Top Spotlight & Architectural Corner Ticks on Center Hero Card */}
                 {isCenterHero && (
-                  <div
-                    aria-hidden="true"
-                    className="spotlight-gold pointer-events-none absolute inset-x-0 top-0 h-44"
-                  />
+                  <>
+                    <div
+                      aria-hidden="true"
+                      className="spotlight-gold pointer-events-none absolute inset-x-0 top-0 h-44"
+                    />
+                    <span aria-hidden="true" className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-3 border-t border-l border-accent/70" />
+                    <span aria-hidden="true" className="pointer-events-none absolute top-0 right-0 z-20 h-3 w-3 border-t border-r border-accent/70" />
+                    <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-accent/70" />
+                    <span aria-hidden="true" className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-3 border-r border-b border-accent/70" />
+                  </>
                 )}
 
                 <div className="relative z-10">
@@ -103,7 +109,7 @@ export default function ProjectsSection() {
                       size={isCenterHero ? "md" : "sm"}
                     />
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase ${
+                      className={`inline-flex items-center gap-1 rounded-[2px] border px-3 py-1 font-mono text-[10px] font-semibold uppercase ${
                         isCenterHero
                           ? "border-accent/50 bg-accent-soft text-accent"
                           : "border-line bg-canvas text-ink-muted"
@@ -152,13 +158,13 @@ export default function ProjectsSection() {
                   )}
                 </div>
 
-                {/* Tech Tags + Action Pills */}
+                {/* Tech Tags + Action Controls */}
                 <div className="relative z-10 mt-6 border-t border-line pt-5">
                   <div className="flex flex-wrap gap-1.5">
                     {proj.techTags.slice(0, 4).map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                        className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                       >
                         {tag}
                       </span>
@@ -168,7 +174,7 @@ export default function ProjectsSection() {
                   <div className="mt-5 flex flex-col gap-2.5">
                     <TransitionLink
                       href={`/projects/${proj.slug}`}
-                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold transition-all ${
+                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-bold transition-all ${
                         isCenterHero
                           ? "bg-accent text-accent-fg shadow-[0_0_24px_rgba(250,204,21,0.22)] hover:bg-accent-hover"
                           : "border border-line bg-canvas text-ink hover:border-accent/50 hover:text-accent"
@@ -190,7 +196,7 @@ export default function ProjectsSection() {
                         href={proj.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-full border border-line bg-surface-elevated/70 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                        className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface-elevated/70 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
                       >
                         <span>Docs &amp; PyPI Package</span>
                         <ArrowUpRight size={13} />
@@ -235,7 +241,7 @@ export default function ProjectsSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveBlueprint(tab.id)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
+                    className={`cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
                       active
                         ? "border-accent bg-accent text-accent-fg font-semibold"
                         : "border-line bg-canvas text-ink-secondary hover:border-line-hover hover:text-ink"
@@ -287,7 +293,7 @@ export default function ProjectsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`cursor-pointer rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                    className={`cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
                       isActive
                         ? "border-accent bg-accent-soft font-semibold text-accent"
                         : "border-line bg-surface text-ink-secondary hover:border-line-hover hover:text-ink"
@@ -318,7 +324,7 @@ export default function ProjectsSection() {
                       size="md"
                     />
                     <span
-                      className={`shrink-0 rounded-full border px-3 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                      className={`shrink-0 rounded-[2px] border px-3 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         proj.isContribution
                           ? "border-accent/35 bg-accent-soft text-accent"
                           : "border-line bg-canvas text-ink-secondary"
@@ -347,7 +353,7 @@ export default function ProjectsSection() {
                   <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-accent">
                     <span>{proj.meta}</span>
                     {proj.video && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-line bg-canvas px-2.5 py-0.5 text-[10px] text-ink-secondary">
+                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 text-[10px] text-ink-secondary">
                         <Play size={10} />
                         Video Demo
                       </span>
@@ -359,7 +365,7 @@ export default function ProjectsSection() {
                       {proj.techTags.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                          className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                         >
                           {t}
                         </span>
@@ -409,7 +415,7 @@ export default function ProjectsSection() {
                       <span className="font-display text-sm font-bold text-ink">
                         {proj.name}
                       </span>
-                      <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                      <span className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
                         {proj.badge}
                       </span>
                     </div>
@@ -424,7 +430,7 @@ export default function ProjectsSection() {
                     {proj.techTags.slice(0, 3).map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted"
+                        className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10px] text-ink-muted"
                       >
                         {t}
                       </span>

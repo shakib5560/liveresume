@@ -121,7 +121,7 @@ export default function ContactFooter() {
             })}
           </div>
 
-          {/* Centered Profile Pill Strip */}
+          {/* Centered Profile Link Strip */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
             {profileLinks.map((link) => (
               <a
@@ -129,7 +129,7 @@ export default function ContactFooter() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-line bg-surface px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
               >
                 {link.icon}
                 <span>{link.label}</span>
@@ -161,12 +161,12 @@ export default function ContactFooter() {
               </span>
             </p>
 
-            {/* Primary Pill Actions */}
+            {/* Primary Action Controls */}
             <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-fg shadow-[0_0_32px_rgba(250,204,21,0.25)] transition-all hover:bg-accent-hover"
+                className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-[2px] bg-accent px-7 py-3 text-sm font-bold text-accent-fg shadow-[0_0_32px_rgba(250,204,21,0.25)] transition-all hover:bg-accent-hover"
               >
                 {copied ? <Check size={16} /> : <Copy size={16} />}
                 <span>
@@ -178,7 +178,7 @@ export default function ContactFooter() {
 
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[2px] border border-line bg-surface px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
               >
                 <Mail size={15} className="text-ink-muted" />
                 <span>Send Email</span>
@@ -196,7 +196,7 @@ export default function ContactFooter() {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-[1160px] flex-col items-center justify-between gap-4 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-accent/40 bg-accent-soft font-display text-[11px] font-extrabold text-ink">
+            <span className="flex h-7 w-7 items-center justify-center rounded-[2px] border border-accent/40 bg-accent-soft font-display text-[11px] font-extrabold text-ink">
               S<span className="text-accent">S</span>
             </span>
             <span className="font-mono">

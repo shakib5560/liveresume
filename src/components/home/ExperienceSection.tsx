@@ -77,7 +77,7 @@ export default function ExperienceSection() {
                           {exp.company}
                         </h3>
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                          className={`rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                             exp.isCurrent
                               ? "border-emerald/40 bg-emerald-soft text-emerald"
                               : "border-line bg-canvas text-ink-muted"
@@ -122,7 +122,7 @@ export default function ExperienceSection() {
                       <li key={ri} className="flex items-start gap-2.5">
                         <span
                           aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent"
                         />
                         <span>{r}</span>
                       </li>
@@ -136,7 +136,7 @@ export default function ExperienceSection() {
                     {exp.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                        className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted"
                       >
                         {t}
                       </span>
@@ -147,7 +147,7 @@ export default function ExperienceSection() {
                     type="button"
                     onClick={() => toggleChallenges(exp.id)}
                     aria-expanded={isChallengesOpen}
-                    className="mt-4 flex min-h-[38px] w-full cursor-pointer items-center justify-between rounded-full border border-line bg-canvas px-4 py-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
+                    className="mt-4 flex min-h-[38px] w-full cursor-pointer items-center justify-between rounded-[2px] border border-line bg-canvas px-4 py-1.5 font-mono text-[11px] font-medium text-ink-secondary transition-colors hover:border-accent/50 hover:text-ink"
                   >
                     <span>
                       {isChallengesOpen
@@ -215,12 +215,12 @@ export default function ExperienceSection() {
           })}
         </div>
 
-        {/* Bottom Summary Pill (Mirrors Reference Section 3 Footer Pill) */}
+        {/* Bottom Summary Badge */}
         <div className="mt-10 flex justify-center">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-4 py-2 font-mono text-[11.5px] text-ink-secondary">
+          <div className="inline-flex items-center gap-2.5 rounded-[2px] border border-line bg-surface px-4 py-2 font-mono text-[11.5px] text-ink-secondary">
             <Briefcase size={13} className="text-accent" />
             <span>
-              3+ Years Production Engineering · Promoted L1 → L2 at RajTech BD
+              Nearly 3 Years Production Engineering · Promoted L1 → L2 at RajTech BD
             </span>
           </div>
         </div>

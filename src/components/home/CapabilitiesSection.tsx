@@ -74,7 +74,7 @@ export default function CapabilitiesSection() {
                 {group.items.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-full border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                    className="rounded-[2px] border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
                   >
                     {tech}
                   </span>

@@ -116,7 +116,7 @@ export default function NestAPIPage() {
             href="https://pypi.org/project/nestapi-framework/"
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-accent/40 bg-accent-soft px-3.5 py-1 font-mono text-[11px] font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-fg"
+            className="rounded-[2px] border border-accent/40 bg-accent-soft px-3.5 py-1 font-mono text-[11px] font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-fg"
           >
             View on PyPI ↗
           </a>
@@ -150,7 +150,7 @@ export default function NestAPIPage() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-canvas text-accent">
                       <Icon size={18} />
                     </div>
-                    <span className="rounded-full border border-accent/30 bg-accent-soft px-3 py-0.5 font-mono text-[10.5px] font-semibold text-accent">
+                    <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-3 py-0.5 font-mono text-[10.5px] font-semibold text-accent">
                       {item.badge}
                     </span>
                   </div>
@@ -171,7 +171,7 @@ export default function NestAPIPage() {
               <span className="font-mono text-xs font-semibold tracking-wider text-ink uppercase">
                 v3.0.0 Request Execution Pipeline
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-soft px-3 py-0.5 font-mono text-[11px] font-semibold text-emerald">
+              <span className="inline-flex items-center gap-1.5 rounded-[2px] bg-emerald-soft px-3 py-0.5 font-mono text-[11px] font-semibold text-emerald">
                 <CheckCircle2 size={12} />
                 Pure-ASGI · Boot-Time AOT Compiled
               </span>
@@ -235,7 +235,7 @@ export default function NestAPIPage() {
                       <span className="font-mono text-xs font-bold text-accent">
                         Scope.{item.scope}
                       </span>
-                      <span className="rounded-full border border-line bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
+                      <span className="rounded-[2px] border border-line bg-surface px-2.5 py-0.5 font-mono text-[10px] text-ink-muted">
                         {item.badge}
                       </span>
                     </div>

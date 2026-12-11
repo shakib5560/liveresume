@@ -22,7 +22,7 @@ export default function CredentialsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="obsidian-card relative overflow-hidden rounded-[28px] px-6 py-12 text-center sm:px-12 md:py-16"
+          className="obsidian-card relative overflow-hidden rounded-[2px] px-6 py-12 text-center sm:px-12 md:py-16"
         >
           {/* Dimmed Architectural Grid Backdrop at Top */}
           <div
@@ -36,7 +36,7 @@ export default function CredentialsSection() {
 
           <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center">
             {/* Centered Portrait Emerging from Obsidian Vignette */}
-            <div className="relative h-36 w-36 overflow-hidden rounded-full border-2 border-white/10 bg-surface-elevated shadow-[0_16px_50px_rgba(0,0,0,0.65)] sm:h-44 sm:w-44 light:border-line">
+            <div className="relative h-36 w-36 overflow-hidden rounded-[2px] border border-white/12 bg-surface-elevated shadow-[0_16px_50px_rgba(0,0,0,0.65)] sm:h-44 sm:w-44 light:border-line">
               <Image
                 src="/profile1.png"
                 alt={SITE_CONFIG.name}
@@ -92,7 +92,7 @@ export default function CredentialsSection() {
                       <h3 className="font-display text-sm font-bold text-ink sm:text-base">
                         {edu.degree}
                       </h3>
-                      <span className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                      <span className="rounded-[2px] border border-accent/30 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
                         {edu.grade}
                       </span>
                     </div>
@@ -152,7 +152,7 @@ export default function CredentialsSection() {
                   <BadgeCheck size={15} className="text-accent" />
                   <span>Verified Certifications</span>
                 </div>
-                <span className="rounded-full border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted">
+                <span className="rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 font-mono text-[10.5px] text-ink-muted">
                   {CERTIFICATIONS_DATA.length} Credentials
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function CredentialsSection() {
                         {cert.issuer}
                       </div>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 font-mono text-[10.5px] text-ink-secondary transition-colors group-hover:border-accent/60 group-hover:text-accent">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-line bg-surface px-3 py-1 font-mono text-[10.5px] text-ink-secondary transition-colors group-hover:border-accent/60 group-hover:text-accent">
                       <span>Verify</span>
                       <ArrowUpRight size={12} />
                     </span>
