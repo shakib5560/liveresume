@@ -5,7 +5,6 @@ import {
   motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -36,9 +35,9 @@ async def analyze_pr(repo: RepoGraph, diff: Patch):
 const MARGIN_SNIPPETS = [
   {
     id: "iot-worker",
-    positionClass: "top-[40vh] left-[1.6%] hidden max-w-[260px] xl:block",
+    positionClass: "top-[40vh] left-[1.6%] hidden max-w-[270px] xl:block",
     floatClass: "ambient-float-1",
-    mask: "radial-gradient(ellipse 88% 82% at 28% 50%, black 26%, transparent 100%)",
+    mask: "radial-gradient(ellipse 92% 88% at 32% 50%, black 38%, transparent 100%)",
     lines: [
       "async def ingest_plc(frame: bytes):",
       "    metric = decode_modbus(frame)",
@@ -48,9 +47,9 @@ const MARGIN_SNIPPETS = [
   },
   {
     id: "ai-orchestrator",
-    positionClass: "top-[61vh] right-[1.8%] hidden max-w-[270px] xl:block",
+    positionClass: "top-[61vh] right-[1.8%] hidden max-w-[280px] xl:block",
     floatClass: "ambient-float-2",
-    mask: "radial-gradient(ellipse 88% 82% at 72% 50%, black 26%, transparent 100%)",
+    mask: "radial-gradient(ellipse 92% 88% at 68% 50%, black 38%, transparent 100%)",
     lines: [
       "pipeline = AgentGraph(strict_ast=True)",
       "pipeline.mount(SqlGlotGuard(read_only=True))",
@@ -60,9 +59,9 @@ const MARGIN_SNIPPETS = [
   },
   {
     id: "runtime-stream",
-    positionClass: "bottom-[7.5vh] left-[2.2%] hidden max-w-[290px] lg:block",
+    positionClass: "bottom-[7.5vh] left-[2.2%] hidden max-w-[300px] lg:block",
     floatClass: "ambient-float-1",
-    mask: "radial-gradient(ellipse 86% 80% at 32% 55%, black 24%, transparent 100%)",
+    mask: "radial-gradient(ellipse 92% 88% at 36% 55%, black 38%, transparent 100%)",
     lines: [
       "[ASGI]  workers=8    throughput=200k/day",
       "[IOT]   plc.gateway  frame_ack=24ms",
@@ -89,7 +88,6 @@ const LiveTypedHeroSnippet = memo(function LiveTypedHeroSnippet({
   useEffect(() => {
     if (reducedMotion) return;
 
-    // Skip timers entirely on mobile viewports where this element is hidden
     const mq = window.matchMedia("(min-width: 768px)");
     if (!mq.matches) return;
 
@@ -103,14 +101,12 @@ const LiveTypedHeroSnippet = memo(function LiveTypedHeroSnippet({
       }, 1100);
     } else if (charCount < currentCode.length) {
       const nextChar = currentCode[charCount];
-      // Calm, organic human cadence — pause subtly on newlines and colons
       const delay =
         nextChar === "\n" ? 210 : nextChar === ":" || nextChar === ")" ? 115 : 58;
       timer = setTimeout(() => {
         setCharCount((prev) => prev + 1);
       }, delay);
     } else {
-      // Rest calmly after finishing snippet before starting the next cycle
       timer = setTimeout(() => {
         setIsFadingOut(true);
       }, 6200);
@@ -125,25 +121,25 @@ const LiveTypedHeroSnippet = memo(function LiveTypedHeroSnippet({
 
   return (
     <div
-      className="ambient-float-1 absolute top-[8.5vh] right-[2.5%] hidden w-[360px] -rotate-[3.5deg] font-mono text-[11.5px] leading-[1.78] tracking-[-0.01em] md:block lg:right-[4%] lg:w-[410px]"
+      className="ambient-float-1 absolute top-[9vh] right-[2.5%] hidden w-[360px] -rotate-[3.5deg] font-mono text-[11.5px] font-medium leading-[1.78] tracking-[-0.01em] md:block lg:right-[4%] lg:w-[410px]"
       style={{
         color: "var(--ambient-code)",
         maskImage:
-          "radial-gradient(ellipse 78% 76% at 54% 46%, black 22%, transparent 98%)",
+          "radial-gradient(ellipse 86% 84% at 54% 46%, black 42%, transparent 100%)",
         WebkitMaskImage:
-          "radial-gradient(ellipse 78% 76% at 54% 46%, black 22%, transparent 98%)",
+          "radial-gradient(ellipse 86% 84% at 54% 46%, black 42%, transparent 100%)",
       }}
     >
       <div
         className="transition-opacity duration-1000 ease-in-out"
-        style={{ opacity: isFadingOut ? 0.14 : 1 }}
+        style={{ opacity: isFadingOut ? 0.16 : 1 }}
       >
         <pre className="min-h-[210px] whitespace-pre">
           {displayedText}
           {!reducedMotion && (
             <span
               className="ambient-caret ml-0.5 inline-block h-[13px] w-[6px] translate-y-[2px]"
-              style={{ backgroundColor: "var(--ambient-trace-warm)" }}
+              style={{ backgroundColor: "var(--ambient-caret)" }}
             />
           )}
         </pre>
@@ -153,34 +149,12 @@ const LiveTypedHeroSnippet = memo(function LiveTypedHeroSnippet({
 });
 
 /**
- * Isolated, non-destructive ambient architectural background layer.
- * Composed of three subtle layers (3%–8% opacity budget):
- * 1. Sweeping organic Bezier contour curves, occasional light-trace pulses, nodes & dot grids.
- * 2. Minimalist live-typing hero code & gently floating peripheral monospace snippets.
- * 3. Ultra-low-contrast architectural watermarks & slow-breathing matte radial depth glows.
+ * Sunlit sky background image paired with subtle, gently legible live-typing
+ * and floating code snippets (zero background contour lines).
  */
 export default function AmbientBackground() {
   const prefersReducedMotion = Boolean(useReducedMotion());
-  const { scrollYProgress } = useScroll();
 
-  // Subtle vertical scroll parallax (disabled when reduced motion is requested)
-  const upperBandY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [0, -68]
-  );
-  const midBandY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [18, -96]
-  );
-  const lowerBandY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [36, -54]
-  );
-
-  // Subtle zero-re-render desktop mouse parallax
   const rawMouseX = useMotionValue(0);
   const rawMouseY = useMotionValue(0);
   const smoothMouseX = useSpring(rawMouseX, {
@@ -194,8 +168,6 @@ export default function AmbientBackground() {
     mass: 1.2,
   });
 
-  const contourParallaxX = useTransform(smoothMouseX, [-1, 1], [-10, 10]);
-  const contourParallaxY = useTransform(smoothMouseY, [-1, 1], [-7, 7]);
   const snippetParallaxX = useTransform(smoothMouseX, [-1, 1], [12, -12]);
   const snippetParallaxY = useTransform(smoothMouseY, [-1, 1], [8, -8]);
 
@@ -222,182 +194,20 @@ export default function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* ─── Layer 3A: Soft Matte Radial Depth Glows (Desaturated, 5%–7% opacity) ─── */}
+      {/* Layer 0: Uploaded sunlit white & light sky-blue backdrop image */}
       <div
-        className="ambient-glow-1 absolute -top-[18vh] left-[12%] h-[460px] w-[560px] rounded-full blur-[145px]"
-        style={{ background: "var(--ambient-glow-primary)" }}
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/sky-bg.webp')" }}
       />
       <div
-        className="ambient-glow-2 absolute top-[38vh] -right-[10%] hidden h-[520px] w-[520px] rounded-full blur-[160px] md:block"
-        style={{ background: "var(--ambient-glow-slate)" }}
-      />
-      <div
-        className="ambient-glow-1 absolute -bottom-[16vh] left-[28%] h-[420px] w-[620px] rounded-full blur-[150px]"
+        className="absolute inset-0"
         style={{
-          background: "var(--ambient-glow-neutral)",
-          animationDelay: "-14s",
+          background:
+            "linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(244, 249, 255, 0.32) 48%, rgba(235, 245, 255, 0.4) 100%)",
         }}
       />
 
-      {/* ─── Layer 1: Sweeping Organic Topographical Contour Lines & Micro-Accents ─── */}
-      <motion.div
-        style={
-          prefersReducedMotion
-            ? undefined
-            : { x: contourParallaxX, y: contourParallaxY }
-        }
-        className="absolute inset-0"
-      >
-        {/* Upper sweeping Bezier contour ribbon */}
-        <motion.svg
-          style={{ y: upperBandY }}
-          viewBox="0 0 1600 540"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute -top-6 left-1/2 h-[54vh] min-h-[380px] w-[114vw] min-w-[1100px] -translate-x-1/2"
-        >
-          <defs>
-            <linearGradient id="ambientTraceA" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="var(--ambient-trace)" stopOpacity="0" />
-              <stop offset="50%" stopColor="var(--ambient-trace)" stopOpacity="1" />
-              <stop offset="100%" stopColor="var(--ambient-trace)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <g className="ambient-drift-1">
-            <path
-              d="M -80 300 C 210 130, 470 435, 790 245 C 1070 80, 1310 305, 1680 148"
-              stroke="var(--ambient-contour)"
-              strokeWidth="1"
-            />
-            <path
-              d="M -80 332 C 228 164, 486 465, 806 276 C 1086 112, 1326 336, 1680 180"
-              stroke="var(--ambient-contour-muted)"
-              strokeWidth="0.9"
-            />
-            <path
-              d="M -80 300 C 210 130, 470 435, 790 245 C 1070 80, 1310 305, 1680 148"
-              stroke="url(#ambientTraceA)"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-              className="ambient-trace-1"
-            />
-            {/* Etched 2px architectural nodes */}
-            <circle cx="790" cy="245" r="2" fill="var(--ambient-node)" />
-            <circle cx="1295" cy="222" r="1.8" fill="var(--ambient-node)" />
-          </g>
-        </motion.svg>
-
-        {/* Mid-canvas opposing topographical contour (hidden on compact phones to keep mobile minimal) */}
-        <motion.svg
-          style={{ y: midBandY }}
-          viewBox="0 0 1600 540"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute top-[33vh] left-1/2 hidden h-[54vh] min-h-[380px] w-[114vw] min-w-[1100px] -translate-x-1/2 md:block"
-        >
-          <defs>
-            <linearGradient id="ambientTraceB" x1="100%" y1="0%" x2="0%" y2="0%">
-              <stop offset="0%" stopColor="var(--ambient-trace-warm)" stopOpacity="0" />
-              <stop offset="50%" stopColor="var(--ambient-trace-warm)" stopOpacity="1" />
-              <stop offset="100%" stopColor="var(--ambient-trace-warm)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <g className="ambient-drift-2">
-            <path
-              d="M -80 145 C 260 345, 570 72, 895 278 C 1180 458, 1390 198, 1680 315"
-              stroke="var(--ambient-contour)"
-              strokeWidth="1"
-            />
-            <path
-              d="M -80 176 C 276 374, 586 102, 910 308 C 1196 486, 1406 228, 1680 344"
-              stroke="var(--ambient-contour-muted)"
-              strokeWidth="0.9"
-              strokeDasharray="2 7"
-            />
-            <path
-              d="M -80 145 C 260 345, 570 72, 895 278 C 1180 458, 1390 198, 1680 315"
-              stroke="url(#ambientTraceB)"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              className="ambient-trace-2"
-            />
-            <circle cx="895" cy="278" r="2" fill="var(--ambient-node)" />
-          </g>
-        </motion.svg>
-
-        {/* Lower sweeping architectural ribbon */}
-        <motion.svg
-          style={{ y: lowerBandY }}
-          viewBox="0 0 1600 460"
-          fill="none"
-          preserveAspectRatio="none"
-          className="absolute -bottom-8 left-1/2 h-[46vh] min-h-[320px] w-[114vw] min-w-[1100px] -translate-x-1/2"
-        >
-          <defs>
-            <linearGradient id="ambientTraceC" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="var(--ambient-trace)" stopOpacity="0" />
-              <stop offset="50%" stopColor="var(--ambient-trace)" stopOpacity="1" />
-              <stop offset="100%" stopColor="var(--ambient-trace)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-
-          <g className="ambient-drift-3">
-            <path
-              d="M -60 335 C 270 150, 540 385, 875 215 C 1165 70, 1370 325, 1660 195"
-              stroke="var(--ambient-contour)"
-              strokeWidth="1"
-            />
-            <path
-              d="M -60 364 C 285 180, 555 415, 890 245 C 1180 100, 1385 354, 1660 224"
-              stroke="var(--ambient-contour-muted)"
-              strokeWidth="0.9"
-            />
-            <path
-              d="M -60 335 C 270 150, 540 385, 875 215 C 1165 70, 1370 325, 1660 195"
-              stroke="url(#ambientTraceC)"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-              className="ambient-trace-3"
-            />
-          </g>
-        </motion.svg>
-
-        {/* Sparse Geometric Micro-Accents: Dotted Grid Clusters & Registration Crosshairs */}
-        <div className="dot-matrix absolute top-[24vh] left-[3.5%] hidden h-28 w-28 opacity-25 xl:block" />
-        <div className="dot-matrix absolute right-[4%] bottom-[17vh] hidden h-24 w-24 opacity-20 xl:block" />
-
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          className="absolute top-[18vh] left-[10.5%] hidden opacity-35 lg:block"
-        >
-          <path d="M6 0.5V11.5M0.5 6H11.5" stroke="var(--ambient-node)" strokeWidth="1" />
-        </svg>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          className="absolute top-[52vh] right-[8.5%] hidden opacity-30 lg:block"
-        >
-          <path d="M6 0.5V11.5M0.5 6H11.5" stroke="var(--ambient-node)" strokeWidth="1" />
-        </svg>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 12 12"
-          fill="none"
-          className="absolute bottom-[22vh] left-[11%] hidden opacity-30 lg:block"
-        >
-          <path d="M6 0.5V11.5M0.5 6H11.5" stroke="var(--ambient-node)" strokeWidth="1" />
-        </svg>
-      </motion.div>
-
-      {/* ─── Layer 2: Subtle Live-Typed & Floating Programming Snippets (Hidden < 768px) ─── */}
+      {/* Layer 1: Gently visible live-typed & floating coding snippets */}
       <motion.div
         style={
           prefersReducedMotion
@@ -411,7 +221,7 @@ export default function AmbientBackground() {
         {MARGIN_SNIPPETS.map((snippet, sIdx) => (
           <div
             key={snippet.id}
-            className={`${snippet.floatClass} absolute font-mono text-[11px] leading-[1.75] tracking-[-0.01em] ${snippet.positionClass}`}
+            className={`${snippet.floatClass} absolute font-mono text-[11px] font-medium leading-[1.75] tracking-[-0.01em] ${snippet.positionClass}`}
             style={{
               color: "var(--ambient-code-muted)",
               animationDelay: `${-sIdx * 6}s`,
@@ -433,16 +243,16 @@ export default function AmbientBackground() {
           </div>
         ))}
 
-        {/* ─── Layer 3B: Ultra-Low-Contrast Architectural Typographic Watermarks ─── */}
+        {/* Subtle architectural coordinate watermarks */}
         <div
-          className="absolute top-[13vh] left-[2.2%] hidden font-mono text-[10px] tracking-[0.26em] uppercase xl:block"
+          className="absolute top-[13vh] left-[2.2%] hidden font-mono text-[10px] font-medium tracking-[0.26em] uppercase xl:block"
           style={{ color: "var(--ambient-watermark)" }}
         >
           23.8103° N · 90.4125° E // DHAKA
         </div>
 
         <div
-          className="absolute top-[48vh] right-[1.4%] hidden origin-center rotate-90 font-mono text-[10px] tracking-[0.28em] uppercase xl:block"
+          className="absolute top-[48vh] right-[1.4%] hidden origin-center rotate-90 font-mono text-[10px] font-medium tracking-[0.28em] uppercase xl:block"
           style={{ color: "var(--ambient-watermark)" }}
         >
           ARCH.SPEC // REV 03.0

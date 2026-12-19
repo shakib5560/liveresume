@@ -23,7 +23,7 @@ interface TransitionContextType {
 const TransitionContext = createContext<TransitionContextType>({
   navigateTo: () => {},
   isTransitioning: false,
-  theme: "dark",
+  theme: "light",
   toggleTheme: () => {},
   openCommandPalette: () => {},
 });
@@ -131,56 +131,15 @@ function NavigationEvents({
   return null;
 }
 
-let themeListeners: Array<() => void> = [];
-
-function subscribeTheme(callback: () => void) {
-  themeListeners.push(callback);
-  const onStorage = (e: StorageEvent) => {
-    if (e.key === "theme") callback();
-  };
-  window.addEventListener("storage", onStorage);
-  return () => {
-    themeListeners = themeListeners.filter((l) => l !== callback);
-    window.removeEventListener("storage", onStorage);
-  };
-}
-
-function getThemeSnapshot(): "dark" | "light" {
-  if (typeof window === "undefined") return "dark";
-  return (localStorage.getItem("theme") as "dark" | "light") || "dark";
-}
-
-function getThemeServerSnapshot(): "dark" | "light" {
-  return "dark";
-}
-
-function emitThemeChange() {
-  for (const listener of themeListeners) {
-    listener();
-  }
-}
-
 export default function TransitionProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const theme = useSyncExternalStore(
-    subscribeTheme,
-    getThemeSnapshot,
-    getThemeServerSnapshot
-  );
+  const theme: "dark" | "light" = "light";
   const [isRouting, setIsRouting] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
-
-  useEffect(() => {
-    if (theme === "light") {
-      document.documentElement.classList.add("light");
-    } else {
-      document.documentElement.classList.remove("light");
-    }
-  }, [theme]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -194,9 +153,7 @@ export default function TransitionProvider({
   }, []);
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    localStorage.setItem("theme", nextTheme);
-    emitThemeChange();
+    // Single sunlit sky-white theme
   };
 
   const navigateTo = (href: string) => {

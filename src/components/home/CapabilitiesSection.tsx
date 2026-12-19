@@ -11,7 +11,7 @@ export default function CapabilitiesSection() {
   return (
     <section
       id="capabilities"
-      className="relative scroll-mt-24 border-y border-line/70 bg-surface/25"
+      className="relative scroll-mt-24 border-y border-line bg-white/35 backdrop-blur-sm"
     >
       <div className="mx-auto max-w-[1160px] px-5 py-16 sm:px-8 md:py-24">
         {/* Centered Architectural Micro Heading */}
@@ -19,7 +19,7 @@ export default function CapabilitiesSection() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-2xl text-center"
         >
           <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
@@ -31,21 +31,21 @@ export default function CapabilitiesSection() {
           </h2>
         </motion.div>
 
-        {/* Top Row: 3-Column Hairline-Divided Domain Pillars Strip (Sharp 2px) */}
-        <div className="obsidian-card mt-12 divide-y divide-line overflow-hidden rounded-[2px] md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
+        {/* Top Row: 3-Column 3D Domain Pillars Strip */}
+        <div className="obsidian-card mt-12 divide-y divide-line overflow-hidden rounded-xl md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
           {DOMAIN_PILLARS.map((pillar, idx) => {
             const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
             return (
               <div
                 key={pillar.title}
-                className="group relative flex flex-col justify-between p-6 transition-colors hover:bg-surface-elevated/65 sm:p-7"
+                className="group relative flex flex-col justify-between p-6 transition-colors duration-200 hover:bg-white/70 sm:p-7"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-[2px] border border-line bg-canvas text-accent transition-colors group-hover:border-accent/45">
+                    <div className="well-3d flex h-10 w-10 items-center justify-center rounded-lg text-accent transition-transform duration-200 group-hover:-translate-y-0.5">
                       <Icon size={17} />
                     </div>
-                    <span className="font-mono text-[10px] tracking-widest text-ink-muted">
+                    <span className="font-mono text-[10px] font-medium tracking-widest text-ink-muted">
                       0{idx + 1}
                     </span>
                   </div>
@@ -61,8 +61,8 @@ export default function CapabilitiesSection() {
           })}
         </div>
 
-        {/* Bottom Matrix: 4-Column Hairline-Bordered Tech Stack Grid (Sharp 2px) */}
-        <div className="obsidian-card mt-5 divide-y divide-line overflow-hidden rounded-[2px] sm:grid sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+        {/* Bottom Matrix: 4-Column Hairline-Bordered Tech Stack Grid */}
+        <div className="obsidian-card mt-5 divide-y divide-line overflow-hidden rounded-xl sm:grid sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
           {CAPABILITY_GROUPS.map((group, idx) => (
             <div
               key={group.category}
@@ -79,7 +79,7 @@ export default function CapabilitiesSection() {
                 {group.items.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-[2px] border border-line bg-canvas px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                    className="well-3d rounded-md px-2.5 py-1 font-mono text-[11px] text-ink-secondary transition-colors hover:border-accent/35 hover:text-ink"
                   >
                     {tech}
                   </span>

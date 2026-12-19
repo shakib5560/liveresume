@@ -86,7 +86,7 @@ export default function ContactFooter() {
     <>
       <section id="contact" className="relative scroll-mt-24 overflow-hidden">
         <div className="mx-auto max-w-[1160px] px-5 pt-14 pb-20 sm:px-8 md:pt-20 md:pb-28">
-          {/* ─── Screenshot 6: Asymmetric 4-Tile Engineering Snapshot Bento Strip ─── */}
+          {/* ─── Asymmetric 4-Tile Engineering Snapshot Bento Strip ─── */}
           <div className="relative mx-auto max-w-2xl text-center">
             <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
               Engineering Snapshot
@@ -108,13 +108,13 @@ export default function ContactFooter() {
           </div>
 
           <div className="relative mt-10">
-            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-[1.55fr_1fr_1fr_1fr]">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.55fr_1fr_1fr_1fr]">
               {IMPACT_BENTO.map((tile) => {
                 const Icon = tile.icon;
                 return (
                   <div
                     key={tile.label}
-                    className="obsidian-card group relative min-h-[168px] overflow-hidden rounded-[2px] p-6 transition-colors hover:border-line-hover"
+                    className="obsidian-card obsidian-card-interactive group relative min-h-[168px] overflow-hidden rounded-xl p-6"
                   >
                     <div className="relative z-10">
                       <div className="font-display text-3xl font-extrabold tracking-tight text-ink tabular-nums sm:text-[2.2rem]">
@@ -128,34 +128,32 @@ export default function ContactFooter() {
                       </p>
                     </div>
 
-                    {/* Screenshot 6 Style Subtle Telemetry Curve on Featured First Tile */}
                     {tile.featured && (
                       <svg
                         viewBox="0 0 180 64"
                         fill="none"
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-0 bottom-0 h-16 w-40 opacity-35 transition-opacity duration-300 group-hover:opacity-60"
+                        className="pointer-events-none absolute right-0 bottom-0 h-16 w-40 opacity-50 transition-opacity duration-300 group-hover:opacity-80"
                       >
                         <path
                           d="M6 52 C 32 48, 42 18, 66 26 C 90 34, 108 14, 134 22 C 154 28, 166 12, 178 10"
                           stroke="var(--accent)"
-                          strokeWidth="1.2"
+                          strokeWidth="1.5"
                         />
                         <path
                           d="M6 58 C 36 50, 58 34, 92 40 C 122 45, 146 24, 178 26"
                           stroke="var(--text-muted)"
-                          strokeOpacity="0.45"
+                          strokeOpacity="0.35"
                           strokeWidth="1"
                         />
                       </svg>
                     )}
 
-                    {/* Faint Oversized Watermark Icon */}
                     <Icon
                       aria-hidden="true"
                       size={tile.featured ? 56 : 74}
                       strokeWidth={1.1}
-                      className={`pointer-events-none absolute text-ink-muted/[0.08] transition-transform duration-300 group-hover:scale-105 group-hover:text-accent/15 ${
+                      className={`pointer-events-none absolute text-accent/[0.08] transition-transform duration-300 group-hover:scale-105 group-hover:text-accent/15 ${
                         tile.featured
                           ? "top-3 right-3"
                           : "-right-3 -bottom-3"
@@ -171,7 +169,7 @@ export default function ContactFooter() {
             </div>
           </div>
 
-          {/* Centered Profile Link Strip (Sharp 2px Controls) */}
+          {/* Centered Profile Link Strip */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
             {profileLinks.map((link) => (
               <a
@@ -179,27 +177,29 @@ export default function ContactFooter() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="obsidian-card inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-accent/55 hover:text-ink"
+                className="btn-secondary-3d group inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
               >
                 {link.icon}
                 <span>{link.label}</span>
-                <ArrowUpRight size={13} className="text-ink-muted" />
+                <ArrowUpRight
+                  size={13}
+                  className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                />
               </a>
             ))}
           </div>
 
-          {/* ─── Screenshot 7: Monumental Sans + Serif Closing CTA ─── */}
+          {/* ─── Monumental Sans + Serif Closing CTA ─── */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="relative mx-auto mt-24 max-w-3xl text-center md:mt-32"
           >
-            {/* Subtle Warm Atmospheric Glow Directly Behind Closing Headline */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/[0.075] blur-[110px]"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/25 blur-[100px]"
             />
 
             <div className="relative z-10">
@@ -207,25 +207,28 @@ export default function ContactFooter() {
                 <span className="block font-display text-4xl font-extrabold tracking-[-0.035em] sm:text-5xl md:text-6xl">
                   One engineer.
                 </span>
-                <span className="mt-1.5 block font-serif text-4xl font-normal tracking-[-0.015em] text-ink/95 sm:text-5xl md:text-[3.85rem]">
+                <span className="mt-1.5 block font-serif text-4xl font-normal tracking-[-0.015em] text-ink sm:text-5xl md:text-[3.85rem]">
                   Your next scalable backend.
                 </span>
               </h2>
 
-              <p className="mx-auto mt-6 flex max-w-xl items-center justify-center gap-2 text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
-                <MapPin size={15} className="shrink-0 text-accent" />
+              <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                <MapPin
+                  size={15}
+                  className="mr-1.5 -mt-0.5 inline-block shrink-0 text-accent"
+                />
                 <span>
                   Based in {SITE_CONFIG.location} · Open to remote &amp; senior
                   backend, IoT, or AI systems roles.
                 </span>
               </p>
 
-              {/* Primary Action Controls */}
+              {/* Primary & Secondary 3D Action Controls */}
               <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-[2px] bg-accent px-7 py-3 text-sm font-bold text-accent-fg shadow-[0_0_32px_rgba(250,204,21,0.24)] transition-all hover:bg-accent-hover"
+                  className="btn-primary-3d inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-lg px-7 py-3 text-sm font-bold"
                 >
                   {copied ? <Check size={16} /> : <Copy size={16} />}
                   <span>
@@ -237,7 +240,7 @@ export default function ContactFooter() {
 
                 <a
                   href={`mailto:${SITE_CONFIG.email}`}
-                  className="obsidian-card inline-flex min-h-[48px] items-center gap-2 rounded-[2px] px-6 py-3 text-sm font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+                  className="btn-secondary-3d inline-flex min-h-[48px] items-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold"
                 >
                   <Mail size={15} className="text-ink-muted" />
                   <span>Send Email</span>
@@ -252,13 +255,13 @@ export default function ContactFooter() {
         </div>
       </section>
 
-      {/* Screenshot 7 Architectural Framed Footer */}
+      {/* Architectural Framed 3D Porcelain Footer */}
       <footer className="pb-8">
         <div className="mx-auto max-w-[1160px] px-5 sm:px-8">
-          <div className="obsidian-card rounded-[2px]">
+          <div className="obsidian-card rounded-xl">
             <div className="flex flex-col items-center justify-between gap-5 px-6 py-6 sm:flex-row">
               <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-                <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-accent/45 bg-accent-soft font-display text-xs font-extrabold text-ink">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/35 bg-accent-soft font-display text-xs font-extrabold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(0,102,204,0.12)]">
                   S<span className="text-accent">S</span>
                 </span>
                 <span className="font-display text-sm font-bold text-ink">
@@ -282,7 +285,7 @@ export default function ContactFooter() {
                     rel="noopener noreferrer"
                     aria-label={item.label}
                     title={item.label}
-                    className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-line bg-canvas font-mono text-[11px] font-semibold text-ink-secondary transition-colors hover:border-accent/55 hover:text-accent"
+                    className="btn-chip-3d flex h-9 w-9 items-center justify-center rounded-lg font-mono text-[11px] font-semibold"
                   >
                     {item.short}
                   </a>

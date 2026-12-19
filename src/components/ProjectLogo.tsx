@@ -66,27 +66,32 @@ export default function ProjectLogo({
     lg: isWordmark ? "h-14 w-40 px-3 py-2" : "h-14 w-14 p-2",
   };
 
-  let containerBg = "bg-surface-elevated border-line";
+  let containerBg =
+    "bg-white/95 border-line shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_2px_rgba(14,58,122,0.06),0_2px_6px_rgba(12,42,88,0.06)]";
   let imageFilterClass = "";
 
   if (treatment === "color-wordmark") {
-    // Colorful logos with dark outlines/shadows remain razor-sharp on a clean light plate
-    containerBg = "bg-[#F8F9FA] border-black/10 light:bg-white light:border-line";
+    containerBg =
+      "bg-white border-line shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_6px_rgba(12,42,88,0.07)]";
   } else if (treatment === "dark-mark") {
-    containerBg = "bg-[#0B1524] border-white/12";
+    containerBg =
+      "bg-[#0B1524] border-[#0B1524]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_3px_8px_rgba(12,38,80,0.14)]";
   } else if (treatment === "dark-wordmark") {
-    containerBg = "bg-[#050507] border-white/12";
+    containerBg =
+      "bg-[#090d16] border-[#090d16]/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_3px_8px_rgba(12,38,80,0.14)]";
   } else if (treatment === "white-svg") {
-    containerBg = "bg-surface-elevated border-line";
+    containerBg =
+      "bg-white/95 border-line shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_2px_rgba(14,58,122,0.06),0_2px_6px_rgba(12,42,88,0.06)]";
     imageFilterClass = "logo-invert-light";
   } else if (treatment === "black-wordmark") {
-    containerBg = "bg-surface-elevated border-line";
+    containerBg =
+      "bg-white/95 border-line shadow-[inset_0_1px_0_rgba(255,255,255,1),inset_0_-1px_2px_rgba(14,58,122,0.06),0_2px_6px_rgba(12,42,88,0.06)]";
     imageFilterClass = "logo-invert-dark";
   }
 
   return (
     <div
-      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-[2px] border ${containerBg} ${sizeMap[size]}`}
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-lg border ${containerBg} ${sizeMap[size]}`}
     >
       {logo ? (
         <div className="relative h-full w-full">

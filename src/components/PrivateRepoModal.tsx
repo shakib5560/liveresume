@@ -63,20 +63,20 @@ export default function PrivateRepoModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0a1f44]/35 backdrop-blur-sm"
           />
 
           <motion.div
             initial={{ opacity: 0, scale: 0.97, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.97, y: 10 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="relative z-10 w-full max-w-lg overflow-hidden rounded-[2px] border border-line bg-surface shadow-2xl"
+            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+            className="obsidian-card relative z-10 w-full max-w-lg overflow-hidden rounded-xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-line bg-surface-elevated px-6 py-4">
+            <div className="well-3d flex items-center justify-between border-x-0 border-t-0 border-b border-line px-6 py-4">
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-accent/40 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-accent/35 bg-accent-soft px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent">
                   <Lock size={11} />
                   Private Repository
                 </span>
@@ -85,7 +85,7 @@ export default function PrivateRepoModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
+                className="btn-chip-3d flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:text-ink"
               >
                 <X size={15} />
               </button>
@@ -112,7 +112,7 @@ export default function PrivateRepoModal({
                 intellectual property terms.
               </p>
 
-              <div className="mt-4 rounded-[2px] border border-line bg-canvas p-4">
+              <div className="well-3d mt-4 rounded-lg p-4">
                 <p className="font-mono text-[11px] font-semibold tracking-wider text-accent uppercase">
                   For Engineering Managers &amp; Reviewers
                 </p>
@@ -127,7 +127,7 @@ export default function PrivateRepoModal({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-[44px] items-center justify-between rounded-[2px] bg-[#25D366] px-4 py-3 text-xs font-semibold text-[#06180d] transition-opacity hover:opacity-90"
+                  className="flex min-h-[44px] items-center justify-between rounded-lg bg-[#25D366] px-4 py-3 text-xs font-semibold text-[#06180d] shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_18px_-6px_rgba(37,211,102,0.5)] transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span className="flex items-center gap-2.5">
                     <MessageCircle size={16} />
@@ -138,7 +138,7 @@ export default function PrivateRepoModal({
 
                 <a
                   href={emailUrl}
-                  className="flex min-h-[44px] items-center justify-between rounded-[2px] border border-line bg-canvas px-4 py-3 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                  className="btn-secondary-3d flex min-h-[44px] items-center justify-between rounded-lg px-4 py-3 text-xs font-medium"
                 >
                   <span className="flex items-center gap-2.5">
                     <Mail size={16} />
@@ -155,7 +155,7 @@ export default function PrivateRepoModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="cursor-pointer rounded-[2px] border border-line px-3 py-1.5 font-mono text-[11px] text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                  className="btn-chip-3d cursor-pointer rounded-md px-3 py-1.5 font-mono text-[11px]"
                 >
                   Close [ESC]
                 </button>

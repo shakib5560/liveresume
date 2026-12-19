@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Asterisk, Play, Sparkles } from "lucide-react";
 import TransitionLink from "@/components/TransitionLink";
 import ProjectLogo from "@/components/ProjectLogo";
-import { EditorialNote, FlowConnector } from "@/components/SignatureMark";
+import { EditorialNote } from "@/components/SignatureMark";
 import {
   AutoTaskXSchematic,
   GitRabbitSchematic,
@@ -41,7 +41,6 @@ export default function ProjectsSection() {
   const [activeBlueprint, setActiveBlueprint] =
     useState<BlueprintSlug>("nestapi");
 
-  // Order for 3-card elevated showcase: [Left: AutoTaskX, Center Elevated: NestAPI v3.0.0, Right: GitRabbit]
   const orderedFlagships = [
     FLAGSHIP_PROJECTS.find((p) => p.slug === "autotaskx"),
     FLAGSHIP_PROJECTS.find((p) => p.slug === "nestapi"),
@@ -61,7 +60,7 @@ export default function ProjectsSection() {
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="mx-auto max-w-2xl text-center"
         >
           <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
@@ -77,13 +76,12 @@ export default function ProjectsSection() {
           </p>
         </motion.div>
 
-        {/* ─── Tier 1: Iconic 3-Card Elevated Flagship Showcase (Screenshot 4) ─── */}
+        {/* ─── Tier 1: Iconic 3-Card Elevated Flagship Showcase ─── */}
         <div className="relative mt-16 grid grid-cols-1 items-center gap-6 lg:grid-cols-3 lg:gap-7">
           {orderedFlagships.map((proj) => {
             const isCenterHero = proj.slug === "nestapi";
             return (
               <div key={proj.slug} className="relative">
-                {/* Golden Editorial Annotation above Center Hero Card (Screenshot 4 "Bestseller ↘") */}
                 {isCenterHero && (
                   <EditorialNote
                     label="Flagship release"
@@ -94,13 +92,12 @@ export default function ProjectsSection() {
                 )}
 
                 <article
-                  className={`obsidian-card group relative flex flex-col justify-between overflow-hidden rounded-[2px] transition-all duration-300 ${
+                  className={`obsidian-card obsidian-card-interactive group relative flex flex-col justify-between overflow-hidden rounded-xl ${
                     isCenterHero
-                      ? "border-accent/45 p-7 shadow-[0_28px_90px_rgba(0,0,0,0.68)] sm:p-8 lg:-my-6 lg:min-h-[560px]"
-                      : "p-6 hover:border-line-hover sm:p-7 lg:min-h-[480px]"
+                      ? "border-accent/40 p-7 shadow-[inset_0_2px_0_rgba(255,255,255,1),inset_0_-3px_6px_rgba(0,82,174,0.08),0_26px_54px_-16px_rgba(0,92,188,0.28),0_4px_12px_rgba(12,42,88,0.08)] sm:p-8 lg:-my-6 lg:min-h-[560px]"
+                      : "p-6 sm:p-7 lg:min-h-[480px]"
                   }`}
                 >
-                  {/* Atmospheric Top Spotlight & Architectural Inner Dashed Inset (Screenshot 4) */}
                   {isCenterHero ? (
                     <>
                       <div
@@ -109,23 +106,23 @@ export default function ProjectsSection() {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-2.5 rounded-[1px] border border-dashed border-white/[0.08] light:border-black/[0.08]"
+                        className="pointer-events-none absolute inset-2.5 rounded-lg border border-dashed border-accent/18"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-0 left-0 z-20 h-3 w-3 border-t border-l border-accent/75"
+                        className="pointer-events-none absolute top-1.5 left-1.5 z-20 h-3 w-3 rounded-tl-[4px] border-t-2 border-l-2 border-accent/65"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute top-0 right-0 z-20 h-3 w-3 border-t border-r border-accent/75"
+                        className="pointer-events-none absolute top-1.5 right-1.5 z-20 h-3 w-3 rounded-tr-[4px] border-t-2 border-r-2 border-accent/65"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-accent/75"
+                        className="pointer-events-none absolute bottom-1.5 left-1.5 z-20 h-3 w-3 rounded-bl-[4px] border-b-2 border-l-2 border-accent/65"
                       />
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute right-0 bottom-0 z-20 h-3 w-3 border-r border-b border-accent/75"
+                        className="pointer-events-none absolute right-1.5 bottom-1.5 z-20 h-3 w-3 rounded-br-[4px] border-r-2 border-b-2 border-accent/65"
                       />
                     </>
                   ) : (
@@ -136,16 +133,15 @@ export default function ProjectsSection() {
                   )}
 
                   <div className="relative z-10">
-                    {/* Subtle Italicized Top Whisper (Screenshot 4 "Flagship" / "New") */}
                     <div className="mb-4 flex items-center justify-between gap-2">
                       <span className="font-serif text-sm tracking-wide text-ink-muted italic">
                         {FLAGSHIP_WHISPER[proj.slug] || proj.category}
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                        className={`inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                           isCenterHero
-                            ? "border-accent/50 bg-accent-soft text-accent"
-                            : "border-line bg-canvas text-ink-muted"
+                            ? "border-accent/35 bg-accent-soft text-accent"
+                            : "well-3d text-ink-muted"
                         }`}
                       >
                         {isCenterHero && <Sparkles size={10} />}
@@ -153,7 +149,6 @@ export default function ProjectsSection() {
                       </span>
                     </div>
 
-                    {/* Logo + Title & Outcome Headline */}
                     <div className="flex items-center gap-3.5">
                       <ProjectLogo
                         slug={proj.slug}
@@ -176,7 +171,7 @@ export default function ProjectsSection() {
                     </div>
 
                     <div className="mt-5">
-                      <p className="text-sm font-medium text-ink">
+                      <p className="text-sm font-semibold text-ink">
                         {proj.outcomeHeadline}
                       </p>
                       <p className="mt-2.5 text-[13px] leading-relaxed text-ink-secondary">
@@ -184,13 +179,12 @@ export default function ProjectsSection() {
                       </p>
                     </div>
 
-                    {/* Metrics Row */}
                     {proj.metrics && (
                       <div className="mt-5 grid grid-cols-3 gap-2">
                         {proj.metrics.map((m) => (
                           <div
                             key={m.label}
-                            className="rounded-[2px] border border-line bg-canvas/90 px-2 py-2.5 text-center"
+                            className="well-3d rounded-lg px-2 py-2.5 text-center"
                           >
                             <div className="font-mono text-sm font-bold text-accent tabular-nums">
                               {m.value}
@@ -204,13 +198,12 @@ export default function ProjectsSection() {
                     )}
                   </div>
 
-                  {/* Tech Tags + Action Controls */}
                   <div className="relative z-10 mt-6 border-t border-line pt-5">
                     <div className="flex flex-wrap gap-1.5">
                       {proj.techTags.slice(0, 4).map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-[2px] border border-line bg-canvas px-2 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                          className="well-3d rounded-md px-2 py-0.5 font-mono text-[10.5px] text-ink-secondary"
                         >
                           {tag}
                         </span>
@@ -220,10 +213,8 @@ export default function ProjectsSection() {
                     <div className="mt-5 flex flex-col gap-2.5">
                       <TransitionLink
                         href={`/projects/${proj.slug}`}
-                        className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] px-5 py-2.5 text-xs font-bold transition-all ${
-                          isCenterHero
-                            ? "bg-accent text-accent-fg shadow-[0_0_26px_rgba(250,204,21,0.22)] hover:bg-accent-hover"
-                            : "border border-line bg-canvas text-ink hover:border-accent/55 hover:text-accent"
+                        className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-xs font-bold ${
+                          isCenterHero ? "btn-primary-3d" : "btn-secondary-3d"
                         }`}
                       >
                         <span>
@@ -233,7 +224,7 @@ export default function ProjectsSection() {
                         </span>
                         <ArrowRight
                           size={14}
-                          className="transition-transform group-hover:translate-x-0.5"
+                          className="transition-transform duration-200 group-hover:translate-x-0.5"
                         />
                       </TransitionLink>
 
@@ -242,7 +233,7 @@ export default function ProjectsSection() {
                           href={proj.live}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-[2px] border border-line bg-surface-elevated/70 px-4 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                          className="btn-secondary-3d inline-flex min-h-[40px] w-full items-center justify-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
                         >
                           <span>Docs &amp; PyPI Package</span>
                           <ArrowUpRight size={13} />
@@ -256,17 +247,17 @@ export default function ProjectsSection() {
           })}
         </div>
 
-        {/* ─── Tier 1.5: Split Visual Product Showcase (Screenshot 5 + Real Laptop Renders) ─── */}
-        <div className="obsidian-card relative mt-16 overflow-hidden rounded-[2px] p-6 sm:p-10">
+        {/* ─── Tier 1.5: Split Visual Product Showcase (Sunlit Ice Studio Plates) ─── */}
+        <div className="obsidian-card relative mt-16 overflow-hidden rounded-xl p-6 sm:p-10">
           <div
             aria-hidden="true"
-            className="spotlight-steel pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-60"
+            className="spotlight-steel pointer-events-none absolute inset-y-0 left-0 w-1/2 opacity-80"
           />
           <div className="relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* Left Editorial Narrative (Screenshot 5 Left Column) */}
+            {/* Left Editorial Narrative */}
             <div className="relative lg:col-span-5">
-              <div className="inline-flex h-7 w-7 items-center justify-center rounded-[2px] border border-accent/35 bg-accent-soft text-accent">
-                <Asterisk size={15} />
+              <div className="well-3d inline-flex h-8 w-8 items-center justify-center rounded-lg text-accent">
+                <Asterisk size={16} />
               </div>
 
               <p className="mt-4 font-mono text-[10.5px] font-semibold tracking-[0.22em] text-ink-muted uppercase">
@@ -285,9 +276,9 @@ export default function ProjectsSection() {
               <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
                 Beyond APIs and background workers, I ship full production
                 interfaces — from{" "}
-                <strong className="font-medium text-ink">GitRabbit</strong>{" "}
+                <strong className="font-semibold text-ink">GitRabbit</strong>{" "}
                 multi-agent repository intelligence to{" "}
-                <strong className="font-medium text-ink">AutoTaskX</strong>{" "}
+                <strong className="font-semibold text-ink">AutoTaskX</strong>{" "}
                 real-time textile ERP workspaces.{" "}
                 <span className="font-serif text-[15px] text-ink-muted italic">
                   Select a flagship view to inspect the full case study.
@@ -297,52 +288,50 @@ export default function ProjectsSection() {
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <TransitionLink
                   href="/projects/gitrabbit"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-accent/45 bg-accent-soft px-4 py-2 font-mono text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-accent-fg"
+                  className="btn-primary-3d group inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold"
                 >
                   <span>GitRabbit AI</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight
+                    size={13}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </TransitionLink>
 
                 <TransitionLink
                   href="/projects/autotaskx"
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] border border-line bg-canvas px-4 py-2 font-mono text-xs font-medium text-ink-secondary transition-colors hover:border-line-hover hover:text-ink"
+                  className="btn-secondary-3d group inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-2 font-mono text-xs font-semibold"
                 >
                   <span>AutoTaskX ERP</span>
-                  <ArrowUpRight size={13} />
+                  <ArrowUpRight
+                    size={13}
+                    className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                  />
                 </TransitionLink>
               </div>
-
-              {/* Architectural Dot Matrix Accent (Screenshot 5 Lower-Left) */}
-              <div
-                aria-hidden="true"
-                className="dot-matrix pointer-events-none mt-7 hidden h-16 w-28 opacity-40 sm:block"
-              />
             </div>
 
-            {/* Right Tilted Dark Studio PC Mockup Stage (Screenshot 5 Right Gallery) */}
+            {/* Right Clean Sunlit 3D Studio Mockup Stage */}
             <div className="relative lg:col-span-7">
-              <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:-rotate-[2.5deg]">
+              <div className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:-rotate-[1.5deg]">
                 {/* GitRabbit MacBook Mockup Card */}
                 <TransitionLink
                   href="/projects/gitrabbit"
-                  className="group relative overflow-hidden rounded-[2px] border border-line bg-canvas/90 p-3.5 transition-all duration-300 hover:border-accent/55"
+                  className="obsidian-card obsidian-card-interactive group relative overflow-hidden rounded-xl p-3.5"
                 >
-                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1px] bg-[#070709]">
+                  <div className="well-3d relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-gradient-to-b from-[#edf5ff] to-[#dbeeff]">
                     <Image
                       src="/GitRabbit AI Code Review MacBook Mockup(1).png"
                       alt="GitRabbit AI Code Review MacBook desktop interface"
                       fill
+                      loading="eager"
+                      unoptimized
                       sizes="(max-width: 768px) 92vw, 340px"
-                      className="object-contain p-1 transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/85 via-transparent to-transparent"
+                      className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <div>
-                      <div className="font-mono text-[10px] tracking-wider text-accent uppercase">
+                      <div className="font-mono text-[10px] font-semibold tracking-wider text-accent uppercase">
                         AI Code Intelligence
                       </div>
                       <div className="text-xs font-semibold text-ink">
@@ -351,7 +340,7 @@ export default function ProjectsSection() {
                     </div>
                     <ArrowUpRight
                       size={14}
-                      className="shrink-0 text-ink-muted transition-colors group-hover:text-accent"
+                      className="shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                     />
                   </div>
                 </TransitionLink>
@@ -359,24 +348,22 @@ export default function ProjectsSection() {
                 {/* AutoTaskX Textile SaaS Laptop Mockup Card */}
                 <TransitionLink
                   href="/projects/autotaskx"
-                  className="group relative overflow-hidden rounded-[2px] border border-line bg-canvas/90 p-3.5 transition-all duration-300 hover:border-accent/55 sm:translate-y-4"
+                  className="obsidian-card obsidian-card-interactive group relative overflow-hidden rounded-xl p-3.5 sm:translate-y-4"
                 >
-                  <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[1px] bg-[#0e0f12] light:bg-surface-elevated">
+                  <div className="well-3d relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-gradient-to-b from-[#edf5ff] to-[#dbeeff]">
                     <Image
                       src="/AutoTaskX Textile SaaS Laptop Mockup(1).png"
                       alt="AutoTaskX Industrial Textile SaaS laptop interface"
                       fill
+                      loading="eager"
+                      unoptimized
                       sizes="(max-width: 768px) 92vw, 340px"
-                      className="object-contain p-1 brightness-[0.9] contrast-[1.04] transition-all duration-500 group-hover:scale-[1.03] group-hover:brightness-100 light:brightness-100"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas/80 via-transparent to-transparent light:from-surface/40"
+                      className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="mt-3 flex items-center justify-between gap-2">
                     <div>
-                      <div className="font-mono text-[10px] tracking-wider text-accent uppercase">
+                      <div className="font-mono text-[10px] font-semibold tracking-wider text-accent uppercase">
                         Industrial IoT &amp; ERP
                       </div>
                       <div className="text-xs font-semibold text-ink">
@@ -385,7 +372,7 @@ export default function ProjectsSection() {
                     </div>
                     <ArrowUpRight
                       size={14}
-                      className="shrink-0 text-ink-muted transition-colors group-hover:text-accent"
+                      className="shrink-0 text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
                     />
                   </div>
                 </TransitionLink>
@@ -398,8 +385,8 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Interactive Architecture Blueprints Inspector (Preserves All 3 Flagship Schematics) */}
-        <div className="obsidian-card mt-8 overflow-hidden rounded-[2px] p-5 sm:p-7">
+        {/* Interactive Architecture Blueprints Inspector */}
+        <div className="obsidian-card mt-8 overflow-hidden rounded-xl p-5 sm:p-7">
           <div className="flex flex-col justify-between gap-4 border-b border-line pb-5 sm:flex-row sm:items-center">
             <div>
               <p className="font-mono text-[10.5px] font-semibold tracking-widest text-accent uppercase">
@@ -413,7 +400,7 @@ export default function ProjectsSection() {
             <div
               role="tablist"
               aria-label="Select flagship architecture schematic"
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-wrap gap-2"
             >
               {(
                 [
@@ -430,13 +417,11 @@ export default function ProjectsSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveBlueprint(tab.id)}
-                    className={`cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-mono text-[11px] font-medium transition-colors ${
-                      active
-                        ? "border-accent bg-accent font-semibold text-accent-fg"
-                        : "border-line bg-canvas text-ink-secondary hover:border-line-hover hover:text-ink"
+                    className={`cursor-pointer rounded-lg px-3.5 py-1.5 font-mono text-[11px] font-semibold ${
+                      active ? "btn-primary-3d" : "btn-chip-3d"
                     }`}
                   >
-                    {tab.label}
+                    <span>{tab.label}</span>
                   </button>
                 );
               })}
@@ -467,11 +452,10 @@ export default function ProjectsSection() {
               </p>
             </div>
 
-            {/* Category Filter Pills (Sharp 2px) */}
             <div
               role="tablist"
               aria-label="Filter production projects by category"
-              className="flex flex-wrap gap-1.5"
+              className="flex flex-wrap gap-2 md:shrink-0 md:flex-nowrap"
             >
               {FILTER_OPTIONS.map((cat) => {
                 const isActive = activeCategory === cat;
@@ -482,13 +466,11 @@ export default function ProjectsSection() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(cat)}
-                    className={`cursor-pointer rounded-[2px] border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
-                      isActive
-                        ? "border-accent bg-accent-soft font-semibold text-accent"
-                        : "border-line bg-surface text-ink-secondary hover:border-line-hover hover:text-ink"
+                    className={`cursor-pointer whitespace-nowrap rounded-lg px-3 py-1.5 font-mono text-[11px] font-medium ${
+                      isActive ? "btn-primary-3d font-semibold" : "btn-chip-3d"
                     }`}
                   >
-                    {cat}
+                    <span>{cat}</span>
                   </button>
                 );
               })}
@@ -500,7 +482,7 @@ export default function ProjectsSection() {
               <TransitionLink
                 key={proj.slug}
                 href={`/projects/${proj.slug}`}
-                className="obsidian-card group flex h-full flex-col justify-between rounded-[2px] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-line-hover"
+                className="obsidian-card obsidian-card-interactive group flex h-full flex-col justify-between rounded-xl p-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -513,10 +495,10 @@ export default function ProjectsSection() {
                       size="md"
                     />
                     <span
-                      className={`shrink-0 rounded-[2px] border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
+                      className={`shrink-0 rounded-md border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase ${
                         proj.isContribution
                           ? "border-accent/35 bg-accent-soft text-accent"
-                          : "border-line bg-canvas text-ink-secondary"
+                          : "well-3d text-ink-secondary"
                       }`}
                     >
                       {proj.badge ||
@@ -539,10 +521,10 @@ export default function ProjectsSection() {
                 </div>
 
                 <div className="mt-5">
-                  <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-accent">
+                  <div className="mb-4 flex flex-wrap items-center gap-2 font-mono text-[11px] font-medium text-accent">
                     <span>{proj.meta}</span>
                     {proj.video && (
-                      <span className="inline-flex items-center gap-1 rounded-[2px] border border-line bg-canvas px-2.5 py-0.5 text-[10px] text-ink-secondary">
+                      <span className="well-3d inline-flex items-center gap-1 rounded-md px-2.5 py-0.5 text-[10px] text-ink-secondary">
                         <Play size={10} />
                         Video Demo
                       </span>
@@ -554,7 +536,7 @@ export default function ProjectsSection() {
                       {proj.techTags.slice(0, 3).map((t) => (
                         <span
                           key={t}
-                          className="rounded-[2px] border border-line bg-canvas px-2 py-0.5 font-mono text-[10.5px] text-ink-muted"
+                          className="well-3d rounded-md px-2 py-0.5 font-mono text-[10.5px] text-ink-secondary"
                         >
                           {t}
                         </span>
@@ -563,7 +545,10 @@ export default function ProjectsSection() {
 
                     <span className="inline-flex shrink-0 items-center gap-1 font-mono text-xs font-semibold text-ink-secondary transition-colors group-hover:text-accent">
                       <span>Details</span>
-                      <ArrowUpRight size={14} />
+                      <ArrowUpRight
+                        size={14}
+                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      />
                     </span>
                   </div>
                 </div>
@@ -583,12 +568,12 @@ export default function ProjectsSection() {
             </span>
           </div>
 
-          <div className="obsidian-card divide-y divide-line overflow-hidden rounded-[2px]">
+          <div className="obsidian-card divide-y divide-line overflow-hidden rounded-xl">
             {ARCHIVE_PROJECTS.map((proj) => (
               <TransitionLink
                 key={proj.slug}
                 href={`/projects/${proj.slug}`}
-                className="group flex flex-col gap-4 px-5 py-4 transition-colors hover:bg-surface-elevated/70 sm:flex-row sm:items-center sm:justify-between"
+                className="group flex flex-col gap-4 px-5 py-4 transition-colors duration-200 hover:bg-surface-elevated/70 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="flex min-w-0 items-center gap-4">
                   <ProjectLogo
@@ -604,7 +589,7 @@ export default function ProjectsSection() {
                       <span className="font-display text-sm font-bold text-ink">
                         {proj.name}
                       </span>
-                      <span className="rounded-[2px] border border-line bg-canvas px-2 py-0.5 font-mono text-[10px] text-ink-muted">
+                      <span className="well-3d rounded-md px-2 py-0.5 font-mono text-[10px] text-ink-muted">
                         {proj.badge}
                       </span>
                     </div>
@@ -619,7 +604,7 @@ export default function ProjectsSection() {
                     {proj.techTags.slice(0, 3).map((t) => (
                       <span
                         key={t}
-                        className="rounded-[2px] border border-line bg-canvas px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                        className="well-3d rounded-md px-2 py-0.5 font-mono text-[10px] text-ink-secondary"
                       >
                         {t}
                       </span>
@@ -627,7 +612,10 @@ export default function ProjectsSection() {
                   </div>
                   <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-secondary transition-colors group-hover:text-accent">
                     <span>Case Study</span>
-                    <ArrowUpRight size={14} />
+                    <ArrowUpRight
+                      size={14}
+                      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </span>
                 </div>
               </TransitionLink>
@@ -635,8 +623,6 @@ export default function ProjectsSection() {
           </div>
         </div>
       </div>
-
-      <FlowConnector direction="left-to-right" />
     </section>
   );
 }

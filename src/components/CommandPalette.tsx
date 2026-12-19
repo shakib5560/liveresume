@@ -8,9 +8,7 @@ import {
   Copy,
   FileText,
   Layers,
-  Moon,
   Search,
-  Sun,
   X,
 } from "lucide-react";
 import { useTransitionNavigation } from "@/components/TransitionProvider";
@@ -30,7 +28,7 @@ interface CommandItem {
 }
 
 function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
-  const { navigateTo, theme, toggleTheme } = useTransitionNavigation();
+  const { navigateTo } = useTransitionNavigation();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -112,17 +110,6 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         },
       },
       {
-        id: "act-theme",
-        group: "Actions",
-        label: `Switch to ${theme === "dark" ? "Light" : "Dark"} Mode`,
-        hint: "Theme",
-        keywords: "theme dark light mode toggle",
-        icon: theme === "dark" ? <Sun size={15} /> : <Moon size={15} />,
-        onSelect: () => {
-          toggleTheme();
-        },
-      },
-      {
         id: "act-resume",
         group: "Actions",
         label: "Open Resume (PDF)",
@@ -153,7 +140,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
     });
 
     return [...actionItems, ...projectItems, ...navItems];
-  }, [copied, navigateTo, onClose, theme, toggleTheme]);
+  }, [copied, navigateTo, onClose]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -209,17 +196,17 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         exit={{ opacity: 0 }}
         transition={{ duration: 0.15 }}
         onClick={onClose}
-        className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#0a1f44]/30 backdrop-blur-sm"
       />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.98, y: -8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.98, y: -8 }}
-        transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-xl overflow-hidden rounded-[2px] border border-line bg-surface shadow-2xl"
+        transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+        className="obsidian-card relative z-10 w-full max-w-xl overflow-hidden rounded-xl"
       >
-        <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
+        <div className="well-3d flex items-center gap-3 border-x-0 border-t-0 border-b border-line px-4 py-3.5">
           <Search size={17} className="shrink-0 text-ink-muted" />
           <input
             ref={inputRef}
@@ -236,7 +223,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
             type="button"
             onClick={onClose}
             aria-label="Close command menu"
-            className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-line text-ink-muted transition-colors hover:border-line-hover hover:text-ink"
+            className="btn-chip-3d flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-ink-muted hover:text-ink"
           >
             <X size={14} />
           </button>
@@ -269,9 +256,9 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                           type="button"
                           onMouseEnter={() => setActiveIndex(flatIndex)}
                           onClick={item.onSelect}
-                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[2px] px-3 py-2.5 text-left transition-colors ${
+                          className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
                             isActive
-                              ? "bg-surface-elevated text-ink"
+                              ? "bg-accent-soft text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
                               : "text-ink-secondary hover:bg-surface-elevated"
                           }`}
                         >
@@ -286,7 +273,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                                 size="sm"
                               />
                             ) : (
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-line bg-surface-elevated text-ink-secondary">
+                              <div className="well-3d flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-accent">
                                 {item.icon}
                               </div>
                             )}
@@ -315,7 +302,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-line bg-surface-elevated px-4 py-2.5 font-mono text-[11px] text-ink-muted">
+        <div className="well-3d flex items-center justify-between border-x-0 border-b-0 border-t border-line px-4 py-2.5 font-mono text-[11px] text-ink-muted">
           <span>↑↓ Navigate · ↵ Select</span>
           <span>ESC to close</span>
         </div>

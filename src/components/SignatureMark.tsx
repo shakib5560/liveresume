@@ -171,54 +171,16 @@ export function EditorialNote({
 }
 
 /**
- * Animated kinetic architectural connector line weaving between editorial sections.
+ * Connector lines removed per user preference (kept as safe no-op export).
  */
 export function FlowConnector({
-  direction = "left-to-right",
-  className = "",
+  direction: _direction = "left-to-right",
+  className: _className = "",
 }: {
   direction?: "left-to-right" | "right-to-left";
   className?: string;
 }) {
-  const pathD =
-    direction === "left-to-right"
-      ? "M40 8 C 220 8, 250 66, 400 66 C 550 66, 580 14, 760 14"
-      : "M760 8 C 580 8, 550 66, 400 66 C 250 66, 220 14, 40 14";
-
-  return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none mx-auto flex max-w-[1160px] justify-center overflow-hidden ${className}`}
-    >
-      <svg
-        viewBox="0 0 800 76"
-        fill="none"
-        className="h-14 w-full max-w-[740px] text-ink-muted/20"
-        preserveAspectRatio="none"
-      >
-        <path
-          d={pathD}
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="3 7"
-        />
-        <path
-          d={pathD}
-          stroke="var(--accent)"
-          strokeOpacity="0.4"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-          className="art-connector-beam"
-        />
-        <rect
-          x="398"
-          y="64"
-          width="4"
-          height="4"
-          fill="var(--accent)"
-          className="art-node-pulse"
-        />
-      </svg>
-    </div>
-  );
+  void _direction;
+  void _className;
+  return null;
 }

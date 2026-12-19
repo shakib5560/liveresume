@@ -45,7 +45,7 @@ export default function CaseStudyShell({
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+          className="btn-secondary-3d inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium text-ink-secondary"
         >
           <Lock size={14} className="text-accent" />
           <span>Private Repository · Request Access</span>
@@ -59,11 +59,14 @@ export default function CaseStudyShell({
           href={project.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+          className="btn-secondary-3d group inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium"
         >
           <GitBranch size={14} className="text-ink-muted" />
           <span>Source Repository</span>
-          <ArrowUpRight size={13} className="text-ink-muted" />
+          <ArrowUpRight
+            size={13}
+            className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
         </a>
       );
     }
@@ -75,11 +78,14 @@ export default function CaseStudyShell({
             href={project.github.frontend}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+            className="btn-secondary-3d group inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium"
           >
             <GitBranch size={14} className="text-ink-muted" />
             <span>Frontend Repo</span>
-            <ArrowUpRight size={13} className="text-ink-muted" />
+            <ArrowUpRight
+              size={13}
+              className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
         )}
         {project.github.backend &&
@@ -87,7 +93,7 @@ export default function CaseStudyShell({
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[2px] border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink-secondary transition-colors hover:border-accent hover:text-accent"
+              className="btn-secondary-3d inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium text-ink-secondary"
             >
               <Lock size={14} className="text-accent" />
               <span>Backend Repo (Private · Request Access)</span>
@@ -97,11 +103,14 @@ export default function CaseStudyShell({
               href={project.github.backend}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] border border-line bg-surface px-5 py-2.5 text-xs font-medium text-ink transition-colors hover:border-line-hover hover:bg-surface-elevated"
+              className="btn-secondary-3d group inline-flex min-h-[44px] items-center gap-2 rounded-lg px-5 py-2.5 text-xs font-medium"
             >
               <GitBranch size={14} className="text-ink-muted" />
               <span>Backend Repo</span>
-              <ArrowUpRight size={13} className="text-ink-muted" />
+              <ArrowUpRight
+                size={13}
+                className="text-ink-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
           ))}
       </>
@@ -117,7 +126,7 @@ export default function CaseStudyShell({
           {/* Breadcrumb */}
           <TransitionLink
             href="/#work"
-            className="inline-flex items-center gap-2 rounded-[2px] border border-line bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-ink-muted transition-colors hover:border-accent/50 hover:text-accent"
+            className="btn-chip-3d inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 font-mono text-xs font-medium"
           >
             <ArrowLeft size={13} />
             <span>Back to Selected Work</span>
@@ -127,7 +136,7 @@ export default function CaseStudyShell({
           <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-start">
             <div className="max-w-3xl">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-[2px] border border-accent/40 bg-accent-soft px-3.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
+                <span className="well-3d rounded-md border-accent/25 bg-accent-soft px-3 py-0.5 font-mono text-[11px] font-semibold text-accent">
                   {project.badge || project.category}
                 </span>
                 <span className="font-mono text-xs text-ink-muted">
@@ -162,7 +171,7 @@ export default function CaseStudyShell({
               {project.metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="obsidian-card rounded-[2px] px-4 py-3.5"
+                  className="well-3d rounded-lg px-4 py-3.5"
                 >
                   <div className="font-mono text-lg font-bold text-accent tabular-nums">
                     {m.value}
@@ -178,7 +187,7 @@ export default function CaseStudyShell({
             {project.techTags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-[2px] border border-line bg-surface px-3 py-1 font-mono text-xs text-ink-secondary"
+                className="well-3d rounded-md px-3 py-1 font-mono text-xs text-ink-secondary"
               >
                 {tag}
               </span>
@@ -191,16 +200,19 @@ export default function CaseStudyShell({
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-[2px] bg-accent px-6 py-2.5 text-xs font-bold text-accent-fg shadow-[0_0_24px_rgba(250,204,21,0.2)] transition-all hover:bg-accent-hover"
+              className="btn-primary-3d group inline-flex min-h-[44px] items-center gap-2 rounded-lg px-6 py-2.5 text-xs font-bold"
             >
               <span>{project.liveLabel || "Live Deployment"}</span>
-              <ArrowUpRight size={14} />
+              <ArrowUpRight
+                size={14}
+                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
             </a>
 
             {renderRepoActions()}
 
             {project.codeCanyonStatus && !project.codeCanyonUrl && (
-              <span className="inline-flex min-h-[44px] items-center rounded-[2px] border border-line bg-surface px-4 py-2.5 font-mono text-xs text-ink-muted">
+              <span className="well-3d inline-flex min-h-[44px] items-center rounded-lg px-4 py-2.5 font-mono text-xs text-ink-muted">
                 {project.codeCanyonStatus}
               </span>
             )}
@@ -214,14 +226,14 @@ export default function CaseStudyShell({
       <main>{children}</main>
 
       {/* Next Case Study Navigation */}
-      <section className="border-t border-line bg-surface/50">
+      <section className="border-t border-line bg-white/40 backdrop-blur-sm">
         <div className="mx-auto max-w-[1160px] px-5 py-12 sm:px-8">
           <p className="font-mono text-[11px] font-semibold tracking-widest text-ink-muted uppercase">
             Next Case Study
           </p>
           <TransitionLink
             href={`/projects/${nextProject.slug}`}
-            className="obsidian-card group mt-4 flex flex-col justify-between gap-4 rounded-[2px] p-6 transition-colors hover:border-line-hover sm:flex-row sm:items-center"
+            className="obsidian-card obsidian-card-interactive group mt-4 flex flex-col justify-between gap-4 rounded-xl p-6 sm:flex-row sm:items-center"
           >
             <div className="flex items-center gap-4">
               <ProjectLogo
