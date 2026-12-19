@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   Activity,
@@ -261,8 +262,15 @@ export default function ContactFooter() {
           <div className="obsidian-card rounded-xl">
             <div className="flex flex-col items-center justify-between gap-5 px-6 py-6 sm:flex-row">
               <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/35 bg-accent-soft font-display text-xs font-extrabold text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_6px_rgba(0,102,204,0.12)]">
-                  S<span className="text-accent">S</span>
+                <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border border-accent/25 bg-white/95 p-0.5 shadow-[inset_0_1.5px_3px_rgba(14,58,122,0.1)]">
+                  <Image
+                    src="/shakibicon.png"
+                    alt={SITE_CONFIG.name}
+                    width={32}
+                    height={32}
+                    unoptimized
+                    className="h-full w-full object-contain object-bottom"
+                  />
                 </span>
                 <span className="font-display text-sm font-bold text-ink">
                   {SITE_CONFIG.name}

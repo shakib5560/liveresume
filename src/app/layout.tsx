@@ -43,7 +43,9 @@ export const metadata: Metadata = {
   keywords: SITE_CONFIG.keywords,
   authors: [{ name: SITE_CONFIG.name }],
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/shakibicon.png", type: "image/png" }],
+    shortcut: "/shakibicon.png",
+    apple: "/shakibicon.png",
   },
   openGraph: {
     title: `${SITE_CONFIG.name} — Software Engineer | Python Backend & AI Systems`,
